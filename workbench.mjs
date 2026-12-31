@@ -42,14 +42,14 @@ function initWorkbench() {
   cover.prepend(paper, draft, routing);
   cover.append(light);
 
-  // 2. Add stencil outline H1 & negative subtitle for the circular drafting-board spotlight
+  // 2. Add decorative stencil outline (div, not duplicate h1) & negative subtitle for circular spotlight
   const h1 = intro.querySelector('h1');
   const sub = intro.querySelector('p');
   if (h1 && !intro.querySelector('.stencil')) {
-    const stencil = h1.cloneNode(true);
+    const stencil = document.createElement('div');
     stencil.className = 'stencil';
     stencil.setAttribute('aria-hidden', 'true');
-    stencil.removeAttribute('aria-label');
+    stencil.innerHTML = h1.innerHTML;
     intro.append(stencil);
   }
   if (sub && !intro.querySelector('p.negative')) {
@@ -57,6 +57,21 @@ function initWorkbench() {
     neg.className = 'negative';
     neg.setAttribute('aria-hidden', 'true');
     intro.append(neg);
+  }
+
+  // Hairline scroll progress rail pinned cleanly to top of viewport
+  const rail = document.createElement('div');
+  rail.className = 'scroll-rail';
+  rail.setAttribute('aria-hidden', 'true');
+  document.body.append(rail);
+
+  // Subtle living status dot next to Veda Lab masthead wordmark
+  const byline = document.querySelector('.home .mast .byline');
+  if (byline && !byline.querySelector('.status-dot')) {
+    const dot = document.createElement('span');
+    dot.className = 'status-dot';
+    dot.setAttribute('aria-hidden', 'true');
+    byline.append(dot);
   }
 
   // 3. Build blueprint wireframe canvas inside terminal for "Inspect" X-ray loupe
@@ -92,16 +107,16 @@ function initWorkbench() {
     if (!g) return;
     g.clearRect(0, 0, size, size);
 
-    // Subtle dark blueprint fill inside X-ray disc
-    g.fillStyle = '#141d23';
+    // Rich drafting-board blueprint base inside X-ray disc
+    g.fillStyle = '#131c22';
     g.fillRect(0, 0, size, size);
 
-    // Grid lines
-    const step = Math.round(size / 16);
-    g.strokeStyle = 'rgba(172, 202, 222, 0.12)';
+    // Minor & major blueprint grid
+    const minor = Math.max(16, Math.round(size / 24));
+    g.strokeStyle = 'rgba(172, 202, 222, 0.08)';
     g.lineWidth = 1;
     g.beginPath();
-    for (let p = step; p < size; p += step) {
+    for (let p = minor; p < size; p += minor) {
       g.moveTo(p, 0);
       g.lineTo(p, size);
       g.moveTo(0, p);
@@ -109,14 +124,26 @@ function initWorkbench() {
     }
     g.stroke();
 
+    const major = minor * 4;
+    g.fillStyle = 'rgba(165, 196, 210, 0.42)';
+    for (let y = major; y < size; y += major) {
+      for (let x = major; x < size; x += major) {
+        g.beginPath();
+        g.arc(x, y, Math.max(1, size / 420), 0, Math.PI * 2);
+        g.fill();
+      }
+    }
+
     if (!wireMesh) wireMesh = model(0);
     const projected = project(wireMesh, defaults[0], 0);
     const ids = wireMesh.ids;
 
-    // Clean CAD quad wireframe (skips longest hypotenuse diagonal of each triangle)
-    g.strokeStyle = 'rgba(255, 180, 120, 0.45)';
-    g.lineWidth = Math.max(0.75, size / 720);
-    g.beginPath();
+    // Clean two-pass CAD wireframe: structural silhouette (cool slate) + fine hardware detail (amber)
+    let minX = size, minY = size, maxX = 0, maxY = 0;
+    const fineEdgeSq = (size * 0.085) ** 2;
+    const structEdgeSq = (size * 0.34) ** 2;
+    const structEdges = [];
+    const fineEdges = [];
     for (let i = 0; i < ids.length; i += 3) {
       const a = ids[i] * 6;
       const b = ids[i + 1] * 6;
@@ -127,32 +154,91 @@ function initWorkbench() {
       const by = projected[b + 1] * size;
       const cx = projected[c] * size;
       const cy = projected[c + 1] * size;
+      if (ax < minX) minX = ax;
+      if (ay < minY) minY = ay;
+      if (ax > maxX) maxX = ax;
+      if (ay > maxY) maxY = ay;
       const area = Math.abs((bx - ax) * (cy - ay) - (cx - ax) * (by - ay));
-      if (area < 1.2) continue;
+      if (area < 0.8) continue;
       const dab = (bx - ax) ** 2 + (by - ay) ** 2;
       const dbc = (cx - bx) ** 2 + (cy - by) ** 2;
       const dca = (ax - cx) ** 2 + (ay - cy) ** 2;
-      const capLen = (size * 0.13) ** 2;
       const maxD = Math.max(dab, dbc, dca);
-      if (maxD > capLen) continue;
-      if (dab < maxD) { g.moveTo(ax, ay); g.lineTo(bx, by); }
-      if (dbc < maxD) { g.moveTo(bx, by); g.lineTo(cx, cy); }
-      if (dca < maxD) { g.moveTo(cx, cy); g.lineTo(ax, ay); }
+      if (maxD > structEdgeSq) continue;
+      const minD = Math.min(dab, dbc, dca);
+      const isFine = maxD <= fineEdgeSq;
+      const dropHyp = !isFine || maxD > minD * 1.18;
+      const bucket = isFine ? fineEdges : structEdges;
+      if (!dropHyp || dab < maxD) bucket.push(ax, ay, bx, by);
+      if (!dropHyp || dbc < maxD) bucket.push(bx, by, cx, cy);
+      if (!dropHyp || dca < maxD) bucket.push(cx, cy, ax, ay);
+    }
+
+    g.strokeStyle = 'rgba(141, 166, 255, 0.24)';
+    g.lineWidth = Math.max(0.7, size / 760);
+    g.beginPath();
+    for (let i = 0; i < structEdges.length; i += 4) {
+      g.moveTo(structEdges[i], structEdges[i + 1]);
+      g.lineTo(structEdges[i + 2], structEdges[i + 3]);
     }
     g.stroke();
 
-    // Crisp corner registration crosshairs inside drawing
-    g.strokeStyle = 'rgba(141, 166, 255, 0.6)';
-    g.lineWidth = 1.2;
-    const m = size * 0.14;
-    for (const [cx, cy] of [[m, m], [size - m, m], [m, size - m], [size - m, size - m]]) {
+    g.strokeStyle = 'rgba(255, 180, 120, 0.56)';
+    g.lineWidth = Math.max(0.7, size / 760);
+    g.beginPath();
+    for (let i = 0; i < fineEdges.length; i += 4) {
+      g.moveTo(fineEdges[i], fineEdges[i + 1]);
+      g.lineTo(fineEdges[i + 2], fineEdges[i + 3]);
+    }
+    g.stroke();
+
+    // Subtle target reticle & safe-zone dimension callouts centered inside the circular lens
+    const cxMid = size * 0.5;
+    const cyMid = size * 0.5;
+    const safeR = size * 0.39;
+    g.save();
+    g.setLineDash([Math.max(4, size / 90), Math.max(4, size / 90)]);
+    g.strokeStyle = 'rgba(141, 166, 255, 0.35)';
+    g.lineWidth = Math.max(1, size / 700);
+    g.beginPath();
+    g.arc(cxMid, cyMid, safeR, 0, Math.PI * 2);
+    g.stroke();
+    g.restore();
+
+    const pad = Math.round(size * 0.03);
+    const bx0 = Math.max(pad, minX - pad * 0.35);
+    const by0 = Math.max(pad, minY - pad * 0.35);
+    const bx1 = Math.min(size - pad, maxX + pad * 0.35);
+    const by1 = Math.min(size - pad, maxY + pad * 0.35);
+    g.strokeStyle = 'rgba(244, 70, 16, 0.72)';
+    g.lineWidth = Math.max(1.2, size / 500);
+    const arm = Math.max(6, size * 0.018);
+    for (const [rx, ry] of [[bx0, by0], [bx1, by0], [bx0, by1], [bx1, by1]]) {
       g.beginPath();
-      g.moveTo(cx - 7, cy);
-      g.lineTo(cx + 7, cy);
-      g.moveTo(cx, cy - 7);
-      g.lineTo(cx, cy + 7);
+      g.moveTo(rx - arm, ry);
+      g.lineTo(rx + arm, ry);
+      g.moveTo(rx, ry - arm);
+      g.lineTo(rx, ry + arm);
       g.stroke();
     }
+
+    const fontSize = Math.max(10, Math.round(size / 44));
+    g.font = `600 ${fontSize}px ui-monospace, SFMono-Regular, monospace`;
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+
+    const drawPill = (text, y, textColor) => {
+      const tw = g.measureText(text).width;
+      const px = 10;
+      const ph = fontSize + 8;
+      g.fillStyle = 'rgba(19, 28, 34, 0.84)';
+      g.fillRect(cxMid - tw / 2 - px, y - ph / 2, tw + px * 2, ph);
+      g.fillStyle = textColor;
+      g.fillText(text, cxMid, y);
+    };
+
+    drawPill('UNIT: VEDA-WS01 // CRT', size * 0.14, 'rgba(255, 246, 232, 0.9)');
+    drawPill('MESH: 45.3K VTX · MECH-KB', size * 0.87, 'rgba(163, 204, 255, 0.95)');
   }
 
   function setInspect(next) {
@@ -226,7 +312,13 @@ function initWorkbench() {
 
       const copyBox = document.createElement('div');
       copyBox.className = 'feature-copy';
-      if (label) copyBox.append(label);
+      if (label) {
+        const chap = document.createElement('span');
+        chap.className = 'chapter-tag';
+        chap.textContent = idx === 0 ? '01 / 02' : '02 / 02';
+        label.prepend(chap);
+        copyBox.append(label);
+      }
       if (desc) copyBox.append(desc);
 
       if (links) {
@@ -381,6 +473,12 @@ function initWorkbench() {
     cover.classList.toggle('chapter', u > 0.15);
     cover.classList.toggle('loupe', !inspecting && loupeActive && u <= 0.15);
 
+    // Update top hairline progress rail + living status dot color
+    rail.style.transform = `scaleX(${u.toFixed(4)})`;
+    rail.classList.toggle('is-campus', u >= 0.60);
+    rail.classList.toggle('is-visible', u > 0.01 && u < 0.99);
+    document.body.classList.toggle('in-campus', u >= 0.60);
+
     // Workstation .stage transform (home hero -> docked top-left mini terminal)
     const stageSize = stage.offsetWidth || 400;
     const dockT = smooth(0.10, 0.34, u);
@@ -496,30 +594,38 @@ function buildRoutingLayer() {
   svg.setAttribute('aria-hidden', 'true');
 
   const lines = [
-    ['M 760 360 L 660 360 L 620 400 L 515 400', '#b7b3a8', false],
-    ['M 760 382 L 672 382 L 632 422 L 490 422', '#f44610', true],
-    ['M 760 404 L 684 404 L 644 444 L 540 444', '#b7b3a8', false],
-    ['M 1030 220 L 1030 164 L 998 132 L 998 112', '#f44610', true],
-    ['M 1052 226 L 1052 174 L 1020 142 L 1020 120', '#b7b3a8', false],
-    ['M 1245 480 L 1320 480 L 1358 442 L 1418 442', '#b7b3a8', false],
-    ['M 1130 640 L 1130 725 L 1170 765 L 1310 765', '#f44610', true],
-    ['M 1108 648 L 1108 742 L 1142 776 L 1245 776', '#b7b3a8', false],
-    ['M 815 680 L 765 730 L 660 730', '#b7b3a8', false],
+    ['M 760 360 L 660 360 L 620 400 L 515 400', '#b7b3a8', false, 0],
+    ['M 760 382 L 672 382 L 632 422 L 490 422', '#f44610', true, 0],
+    ['M 760 404 L 684 404 L 644 444 L 540 444', '#b7b3a8', false, 0],
+    ['M 1030 220 L 1030 164 L 998 132 L 998 112', '#f44610', true, -1.6],
+    ['M 1052 226 L 1052 174 L 1020 142 L 1020 120', '#b7b3a8', false, 0],
+    ['M 1245 480 L 1320 480 L 1358 442 L 1418 442', '#b7b3a8', false, 0],
+    ['M 1130 640 L 1130 725 L 1170 765 L 1310 765', '#f44610', true, -2.8],
+    ['M 1108 648 L 1108 742 L 1142 776 L 1245 776', '#b7b3a8', false, 0],
+    ['M 815 680 L 765 730 L 660 730', '#b7b3a8', false, 0],
   ];
 
-  for (const [d, col, hot] of lines) {
+  const defs = document.createElementNS(ns, 'defs');
+  svg.append(defs);
+
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  lines.forEach(([d, col, hot, delay], idx) => {
     const p = document.createElementNS(ns, 'path');
+    p.setAttribute('id', `pcb-trace-${idx}`);
+    if (idx === 8) p.setAttribute('class', 'routing-low');
     p.setAttribute('d', d);
     p.setAttribute('fill', 'none');
     p.setAttribute('stroke', col);
     p.setAttribute('stroke-width', hot ? '1.6' : '1.15');
-    p.setAttribute('stroke-opacity', hot ? '0.8' : '0.65');
+    p.setAttribute('stroke-opacity', hot ? '0.8' : '0.6');
     svg.append(p);
 
     const nums = d.trim().split(/\s+/);
     const ex = nums[nums.length - 2];
     const ey = nums[nums.length - 1];
     const dot = document.createElementNS(ns, 'circle');
+    if (idx === 8) dot.setAttribute('class', 'routing-low');
     dot.setAttribute('cx', ex);
     dot.setAttribute('cy', ey);
     dot.setAttribute('r', hot ? '4' : '3.2');
@@ -529,13 +635,36 @@ function buildRoutingLayer() {
       dot.setAttribute('stroke-width', '1.2');
     }
     svg.append(dot);
-  }
 
-  // Registration crosshairs (+)
-  for (const [cx, cy] of [[685, 165], [1310, 165], [685, 735], [1310, 735]]) {
+    if (hot && !reducedMotion) {
+      const pulse = document.createElementNS(ns, 'circle');
+      pulse.setAttribute('r', '3');
+      pulse.setAttribute('fill', '#f44610');
+      const halo = document.createElementNS(ns, 'circle');
+      halo.setAttribute('r', '6.5');
+      halo.setAttribute('fill', '#f44610');
+      halo.setAttribute('fill-opacity', '0.24');
+      for (const el of [halo, pulse]) {
+        const anim = document.createElementNS(ns, 'animateMotion');
+        anim.setAttribute('dur', '4.2s');
+        anim.setAttribute('begin', `${delay}s`);
+        anim.setAttribute('repeatCount', 'indefinite');
+        const mpath = document.createElementNS(ns, 'mpath');
+        mpath.setAttribute('href', `#pcb-trace-${idx}`);
+        anim.append(mpath);
+        el.append(anim);
+        svg.append(el);
+      }
+    }
+  });
+
+  // Registration crosshairs (+) placed in clear drafting margins
+  const crossGroup = document.createElementNS(ns, 'g');
+  crossGroup.setAttribute('class', 'routing-crosses');
+  for (const [cx, cy] of [[685, 165], [1310, 165], [1310, 735]]) {
     const g = document.createElementNS(ns, 'g');
     g.setAttribute('stroke', '#8f8b81');
-    g.setAttribute('stroke-opacity', '0.55');
+    g.setAttribute('stroke-opacity', '0.5');
     g.setAttribute('stroke-width', '1.2');
     const h = document.createElementNS(ns, 'line');
     h.setAttribute('x1', String(cx - 7));
@@ -548,8 +677,9 @@ function buildRoutingLayer() {
     v.setAttribute('x2', String(cx));
     v.setAttribute('y2', String(cy + 7));
     g.append(h, v);
-    svg.append(g);
+    crossGroup.append(g);
   }
+  svg.append(crossGroup);
 
   return svg;
 }

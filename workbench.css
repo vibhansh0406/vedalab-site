@@ -144,3 +144,43 @@
 .home .cover.chapter .hints{justify-content:flex-end}
 
 @media(max-width:549px){.home .mast{gap:14px}.home .mast .byline{font-size:12.5px;line-height:1.15;max-width:52vw}.home .mast nav{gap:10px;font-size:13.5px}}
+
+/* --- Veda Lab Polish & Interactive Craft --- */
+.scroll-rail{position:fixed;top:0;left:0;right:0;height:2px;background:var(--accent);transform-origin:0 50%;transform:scaleX(0);opacity:0;z-index:20;pointer-events:none;transition:opacity .25s ease,background-color .35s ease}
+.scroll-rail.is-visible{opacity:.92}
+.scroll-rail.is-campus{background:#8da6ff}
+
+.home .mast .byline{display:inline-flex;align-items:center;gap:9px}
+.status-dot{width:6px;height:6px;border-radius:50%;background:#03b0e0;transition:background-color .35s ease}
+.home.in-campus .status-dot{background:#8da6ff}
+@media(prefers-reduced-motion:no-preference){
+ .status-dot{animation:dotPulse 2.8s ease-in-out infinite}
+ @keyframes dotPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.85)}}
+}
+.act #collection .chapter-tag{display:inline-flex;align-items:center;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;font-weight:600;letter-spacing:.12em;padding:4px 8px;border:1px solid currentColor;border-radius:2px;opacity:.82;margin-bottom:.2svh}
+
+/* Attendance visual meter inside CampusOne planner */
+.att-meter{position:relative;height:6px;background:#d6dcf0;border-radius:99px;margin-top:12px;overflow:visible;opacity:.55;transition:opacity .25s ease}
+.att-meter.is-active{opacity:1}
+.att-meter-fill{height:100%;width:0%;border-radius:99px;background:#354ee4;transition:width .35s var(--ease),background-color .25s ease}
+.att-meter.is-low .att-meter-fill{background:#f44610}
+.att-meter-target{position:absolute;top:-4px;bottom:-4px;width:2px;left:75%;background:#141412;border-radius:1px;transition:left .25s var(--ease)}
+#insight.is-ok{background:#e1e8fa;border-left:3px solid #354ee4}
+#insight.is-low{background:#fdebe3;border-left:3px solid #f44610}
+
+/* Copy confirmation micro-feedback */
+.copy button.is-copied{color:var(--accent)}
+footer .copy button.is-copied{color:#ffb478}
+
+/* Active navigation indicator & clean detail paper texture */
+.mast nav a[aria-current="page"]::after{transform:scaleX(1)}
+.detail .cover,.bio .profile{background-image:radial-gradient(circle,#4a453c24 .8px,transparent 1.1px);background-size:22px 22px}
+.home #about{background-image:radial-gradient(circle,#4a453c1a .75px,transparent 1.05px);background-size:22px 22px}
+
+/* Keep mobile hero typography spotless against routing traces */
+@media(max-width:760px){
+ .routing{opacity:.38}
+ .routing-crosses,.routing-low{display:none}
+}
+@media(prefers-reduced-motion:reduce){.scroll-rail{transition:none}}
+

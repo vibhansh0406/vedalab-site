@@ -20,17 +20,18 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Stage public site files
         run: |
           rm -rf _dist
           mkdir -p _dist
           cp -a index.html 404.html BingSiteAuth.xml googlef74d89dabeb86ace.html \
-            _headers apple-touch-icon.png copy.js device.mjs experiments.mjs \
+            _headers apple-touch-icon.png icon-192.png icon-512.png \
+            copy.js device.mjs experiments.mjs \
             favicon.ico favicon.svg renderer.mjs robots.txt site.webmanifest \
             sitemap.xml studio.css studio.mjs workbench.css workbench.mjs \
-            about assets campusone studio veda-8b _dist/
+            .well-known about assets campusone studio veda-8b _dist/
 
       - name: Deploy to Cloudflare Pages
         env:

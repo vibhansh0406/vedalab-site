@@ -1,16 +1,28 @@
 {
   "name": "Veda Lab",
   "short_name": "Veda Lab",
-  "description": "Independent AI research initiative by Vibhansh Bamnia. Veda-8B reasoning model and CampusOne Android app.",
+  "description": "Independent AI research and Android development by Vibhansh Bamnia. Veda-8B reasoning model and CampusOne Android app.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#1c1d19",
-  "theme_color": "#1c1d19",
+  "background_color": "#f7f6f1",
+  "theme_color": "#f7f6f1",
   "icons": [
     {
       "src": "/favicon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
       "purpose": "any maskable"
     },
     {
