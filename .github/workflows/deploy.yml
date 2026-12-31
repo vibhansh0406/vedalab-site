@@ -18,12 +18,16 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
 
       - name: Stage public site files
+        shell: bash
         run: |
+          set -euo pipefail
           rm -rf _dist
           mkdir -p _dist
           cp -a index.html 404.html BingSiteAuth.xml googlef74d89dabeb86ace.html \
@@ -33,7 +37,29 @@ jobs:
             sitemap.xml studio.css studio.mjs workbench.css workbench.mjs \
             .well-known about assets campusone studio veda-8b _dist/
 
+      - name: Pre-deploy security & integrity gate
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "f15d05ff6742aa1608fd12f658bc46087c077208a532c7239d8d1c84f4c6863f  _dist/googlef74d89dabeb86ace.html" | sha256sum -c -
+          echo "fe30f5793cd8828d478466afe5a29607cc8036bba7becfce30744eb973e45fbc  _dist/BingSiteAuth.xml" | sha256sum -c -
+          if find _dist \( -name '.git*' -o -name '.env*' -o -name '*.pem' -o -name '*.key' -o -name '*.map' -o -name 'README.md' \) | grep -q .; then
+            echo "ERROR: Forbidden file staged in _dist" >&2
+            exit 1
+          fi
+          if grep -rnE "(innerHTML|outerHTML|insertAdjacentHTML|document\.write|eval\(|new Function|style=\"|'unsafe-inline')" \
+            _dist/index.html _dist/404.html _dist/about/index.html _dist/veda-8b/index.html _dist/campusone/index.html \
+            _dist/copy.js _dist/device.mjs _dist/experiments.mjs _dist/renderer.mjs _dist/studio.mjs _dist/workbench.mjs _dist/_headers; then
+            echo "ERROR: Unsafe sink, inline style, or 'unsafe-inline' found in _dist" >&2
+            exit 1
+          fi
+          for h in "Strict-Transport-Security:" "Content-Security-Policy:" "Cross-Origin-Embedder-Policy: require-corp" "Cross-Origin-Opener-Policy: same-origin" "X-Content-Type-Options: nosniff"; do
+            grep -q "$h" _dist/_headers || { echo "ERROR: Missing header $h" >&2; exit 1; }
+          done
+          echo "Security & integrity gate passed."
+
       - name: Deploy to Cloudflare Pages
+        shell: bash
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

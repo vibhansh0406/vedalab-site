@@ -49,7 +49,7 @@ function initWorkbench() {
     const stencil = document.createElement('div');
     stencil.className = 'stencil';
     stencil.setAttribute('aria-hidden', 'true');
-    stencil.innerHTML = h1.innerHTML;
+    for (const node of h1.childNodes) stencil.append(node.cloneNode(true));
     intro.append(stencil);
   }
   if (sub && !intro.querySelector('p.negative')) {
@@ -84,11 +84,31 @@ function initWorkbench() {
   inspectBtn.type = 'button';
   inspectBtn.className = 'inspect';
   inspectBtn.setAttribute('aria-pressed', 'false');
-  inspectBtn.innerHTML =
-    '<svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">' +
-    '<circle cx="8.5" cy="8.5" r="5.5"/><path d="M12.7 12.7L17.5 17.5" stroke-linecap="round"/>' +
-    '<path d="M6.5 8.5h4M8.5 6.5v4" stroke-linecap="round"/>' +
-    '</svg><span>Inspect</span>';
+  {
+    const ns = 'http://www.w3.org/2000/svg';
+    const icon = document.createElementNS(ns, 'svg');
+    icon.setAttribute('viewBox', '0 0 20 20');
+    icon.setAttribute('width', '18');
+    icon.setAttribute('height', '18');
+    icon.setAttribute('fill', 'none');
+    icon.setAttribute('stroke', 'currentColor');
+    icon.setAttribute('stroke-width', '1.5');
+    icon.setAttribute('aria-hidden', 'true');
+    const c = document.createElementNS(ns, 'circle');
+    c.setAttribute('cx', '8.5');
+    c.setAttribute('cy', '8.5');
+    c.setAttribute('r', '5.5');
+    const p1 = document.createElementNS(ns, 'path');
+    p1.setAttribute('d', 'M12.7 12.7L17.5 17.5');
+    p1.setAttribute('stroke-linecap', 'round');
+    const p2 = document.createElementNS(ns, 'path');
+    p2.setAttribute('d', 'M6.5 8.5h4M8.5 6.5v4');
+    p2.setAttribute('stroke-linecap', 'round');
+    icon.append(c, p1, p2);
+    const txt = document.createElement('span');
+    txt.textContent = 'Inspect';
+    inspectBtn.append(icon, txt);
+  }
   cover.append(inspectBtn);
 
   let inspecting = false;
@@ -328,9 +348,11 @@ function initWorkbench() {
         const demo = document.createElement('a');
         demo.className = 'textlink demo-action';
         demo.href = idx === 0 ? '/veda-8b/#builds' : '/campusone/#planner';
-        demo.innerHTML =
-          (idx === 0 ? 'Choose a build' : 'Try the planner') +
-          '<span aria-hidden="true">↗</span>';
+        demo.textContent = idx === 0 ? 'Choose a build' : 'Try the planner';
+        const arrow = document.createElement('span');
+        arrow.setAttribute('aria-hidden', 'true');
+        arrow.textContent = '↗';
+        demo.append(arrow);
         demo.addEventListener('click', (e) => {
           if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
           const dialog = document.getElementById(`demo-${idx + 1}`);

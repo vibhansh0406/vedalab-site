@@ -9,7 +9,8 @@ function connectPrint(){
   const from=JSON.parse(sessionStorage.getItem(key));
   sessionStorage.removeItem(key);
   const poster=document.querySelector('.detail .device');
-  if(poster&&poster.animate&&from&&from.path===location.pathname&&Date.now()-from.at<4000){
+  const valid=from&&typeof from.path==='string'&&Number.isFinite(from.at)&&Number.isFinite(from.x)&&Number.isFinite(from.y)&&Number.isFinite(from.width)&&from.width>0;
+  if(poster&&poster.animate&&valid&&from.path===location.pathname&&Date.now()-from.at<4000){
    const parent=poster.parentElement.getBoundingClientRect();
    const scale=Math.max(.18,Math.min(1.25,from.width/parent.width));
    const dx=from.x-parent.x-parent.width/2,dy=from.y-parent.y-parent.height/2;
@@ -153,7 +154,7 @@ function mount(button){
    if(el!==launch)tabs[selected-1].focus({preventScroll:true});
   });
   document.querySelectorAll('dialog').forEach(dialog=>{
-   dialog.querySelector('.close').onclick=()=>dialog.close();
+   dialog.querySelector('.close').addEventListener('click',()=>dialog.close());
    dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
   });
  }
