@@ -1,0 +1,39 @@
+name: Deploy Veda AI Labs to Cloudflare Pages
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "README.md"
+      - ".gitignore"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-vedalab-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Stage public site files
+        run: |
+          rm -rf _dist
+          mkdir -p _dist
+          cp -a index.html 404.html BingSiteAuth.xml googlef74d89dabeb86ace.html \
+            _headers apple-touch-icon.png copy.js device.mjs experiments.mjs \
+            favicon.ico favicon.svg renderer.mjs robots.txt site.webmanifest \
+            sitemap.xml studio.css studio.mjs workbench.css workbench.mjs \
+            about assets campusone studio veda-8b _dist/
+
+      - name: Deploy to Cloudflare Pages
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --yes wrangler@4.177.0 pages deploy _dist --project-name vedalab --branch main --commit-dirty=true
