@@ -505,17 +505,17 @@ function initWorkbench() {
     const stageSize = stage.offsetWidth || 400;
     const dockT = smooth(0.10, 0.34, u);
     const startCx = mobile ? vw * 0.5 : vw * 0.734;
-    const startCy = mobile ? vh * 0.525 : vh * 0.49;
+    const startCy = mobile ? vh * 0.49 : vh * 0.49;
 
-    const edge = clamp(vw * 0.044, 24, 136);
+    const edge = clamp(vw * 0.044, 20, 136);
     const dockScale = mobile
-      ? clamp((Math.min(vw * 0.3, vh * 0.16)) / stageSize, 0.25, 0.36)
+      ? clamp(72 / stageSize, 0.18, 0.25)
       : clamp((Math.min(vw * 0.21, vh * 0.30)) / stageSize, 0.28, 0.46);
     const dockCx = mobile
-      ? edge + (stageSize * dockScale) * 0.46
+      ? edge + (stageSize * dockScale) * 0.48
       : edge + (stageSize * dockScale) * 0.43;
     const dockCy = mobile
-      ? Math.max(82, vh * 0.10) + (stageSize * dockScale) * 0.44
+      ? Math.max(46, vh * 0.068)
       : Math.max(96, vh * 0.295);
 
     const cx = startCx + (dockCx - startCx) * dockT;
@@ -554,7 +554,7 @@ function initWorkbench() {
         const exit1 = smooth(0.54, 0.61, u);
         const ow = open1.offsetWidth || 400;
         const targetX = (mobile ? vw * 0.5 : vw * 0.725) - ow / 2;
-        const targetY = (mobile ? vh * 0.37 : vh * 0.49) - ow / 2;
+        const targetY = (mobile ? vh * 0.335 : vh * 0.49) - ow / 2;
         const yOff = (1 - enter1) * 56 - exit1 * 48;
         const rot = -4 * (1 - enter1);
         const s = 0.88 + 0.12 * enter1;
@@ -576,7 +576,7 @@ function initWorkbench() {
         const enter2 = smooth(0.60, 0.74, u);
         const ow = open2.offsetWidth || 400;
         const targetX = (mobile ? vw * 0.5 : vw * 0.725) - ow / 2;
-        const targetY = (mobile ? vh * 0.37 : vh * 0.49) - ow / 2;
+        const targetY = (mobile ? vh * 0.335 : vh * 0.49) - ow / 2;
         const yOff = (1 - enter2) * 56;
         const rot = 4 * (1 - enter2);
         const s = 0.88 + 0.12 * enter2;
