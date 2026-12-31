@@ -34,12 +34,26 @@ function initWorkbench() {
   draft.className = 'draft-board';
   draft.setAttribute('aria-hidden', 'true');
 
+  const auraDark = document.createElement('div');
+  auraDark.className = 'aura-dark';
+  auraDark.setAttribute('aria-hidden', 'true');
+  draft.append(auraDark);
+
+  const auraLight = document.createElement('div');
+  auraLight.className = 'aura-layer';
+  auraLight.setAttribute('aria-hidden', 'true');
+  for (const cls of ['aura-orb aura-a', 'aura-orb aura-b']) {
+    const orb = document.createElement('span');
+    orb.className = cls;
+    auraLight.append(orb);
+  }
+
   const routing = buildRoutingLayer();
   const light = document.createElement('div');
   light.className = 'light';
   light.setAttribute('aria-hidden', 'true');
 
-  cover.prepend(paper, draft, routing);
+  cover.prepend(paper, auraLight, draft, routing);
   cover.append(light);
 
   // 2. Add decorative stencil outline (div, not duplicate h1) & negative subtitle for circular spotlight
@@ -332,6 +346,14 @@ function initWorkbench() {
 
       const copyBox = document.createElement('div');
       copyBox.className = 'feature-copy';
+      copyBox.addEventListener('pointermove', (e) => {
+        if (e.pointerType !== 'mouse' || !canAnimate()) return;
+        const r = copyBox.getBoundingClientRect();
+        const gx = clamp(((e.clientX - r.left) / Math.max(r.width, 1)) * 100, 0, 100);
+        const gy = clamp(((e.clientY - r.top) / Math.max(r.height, 1)) * 100, 0, 100);
+        copyBox.style.setProperty('--gx', `${gx.toFixed(1)}%`);
+        copyBox.style.setProperty('--gy', `${gy.toFixed(1)}%`);
+      });
       if (label) {
         const chap = document.createElement('span');
         chap.className = 'chapter-tag';
@@ -495,11 +517,15 @@ function initWorkbench() {
     cover.classList.toggle('chapter', u > 0.15);
     cover.classList.toggle('loupe', !inspecting && loupeActive && u <= 0.15);
 
-    // Update top hairline progress rail + living status dot color
+    // Update top hairline progress rail, glass masthead polarity & living status dot color
+    const trackRectNow = track.getBoundingClientRect();
+    const pastTrack = trackRectNow.bottom <= 68;
     rail.style.transform = `scaleX(${u.toFixed(4)})`;
     rail.classList.toggle('is-campus', u >= 0.60);
     rail.classList.toggle('is-visible', u > 0.01 && u < 0.99);
-    document.body.classList.toggle('in-campus', u >= 0.60);
+    document.body.classList.toggle('in-chapter', u > 0.15 && !pastTrack);
+    document.body.classList.toggle('in-campus', u >= 0.60 && !pastTrack);
+    document.body.classList.toggle('in-about', pastTrack);
 
     // Workstation .stage transform (home hero -> docked top-left mini terminal)
     const stageSize = stage.offsetWidth || 400;
@@ -509,13 +535,13 @@ function initWorkbench() {
 
     const edge = clamp(vw * 0.044, 20, 136);
     const dockScale = mobile
-      ? clamp(72 / stageSize, 0.18, 0.25)
+      ? clamp(64 / stageSize, 0.17, 0.22)
       : clamp((Math.min(vw * 0.21, vh * 0.30)) / stageSize, 0.28, 0.46);
     const dockCx = mobile
       ? edge + (stageSize * dockScale) * 0.48
       : edge + (stageSize * dockScale) * 0.43;
     const dockCy = mobile
-      ? Math.max(46, vh * 0.068)
+      ? Math.max(106, vh * 0.125)
       : Math.max(96, vh * 0.295);
 
     const cx = startCx + (dockCx - startCx) * dockT;
@@ -554,7 +580,7 @@ function initWorkbench() {
         const exit1 = smooth(0.54, 0.61, u);
         const ow = open1.offsetWidth || 400;
         const targetX = (mobile ? vw * 0.5 : vw * 0.725) - ow / 2;
-        const targetY = (mobile ? vh * 0.335 : vh * 0.49) - ow / 2;
+        const targetY = (mobile ? vh * 0.365 : vh * 0.49) - ow / 2;
         const yOff = (1 - enter1) * 56 - exit1 * 48;
         const rot = -4 * (1 - enter1);
         const s = 0.88 + 0.12 * enter1;
@@ -576,7 +602,7 @@ function initWorkbench() {
         const enter2 = smooth(0.60, 0.74, u);
         const ow = open2.offsetWidth || 400;
         const targetX = (mobile ? vw * 0.5 : vw * 0.725) - ow / 2;
-        const targetY = (mobile ? vh * 0.335 : vh * 0.49) - ow / 2;
+        const targetY = (mobile ? vh * 0.365 : vh * 0.49) - ow / 2;
         const yOff = (1 - enter2) * 56;
         const rot = 4 * (1 - enter2);
         const s = 0.88 + 0.12 * enter2;

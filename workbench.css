@@ -210,3 +210,138 @@ footer .copy button.is-copied{color:#ffb478}
 }
 @media(prefers-reduced-motion:reduce){.scroll-rail{transition:none}}
 
+/* =====================================================================
+ * Hardware Glassmorphism & Liquid Morphism Layer (Veda Lab Aesthetic)
+ * ===================================================================== */
+
+/* 1. Morphing organic ambient color auras behind glass panes */
+.aura-layer,.aura-dark{position:absolute;inset:0;overflow:hidden;pointer-events:none!important;z-index:-2}
+.aura-layer{opacity:var(--welcome,1)}
+.aura-orb{position:absolute;display:block;border-radius:42% 58% 64% 36% / 48% 39% 61% 52%;filter:blur(58px);will-change:transform,border-radius}
+.aura-a{width:min(48vw,640px);height:min(48vw,640px);right:6%;top:12%;background:radial-gradient(circle at 38% 42%,rgba(244,70,16,.24),rgba(255,146,68,.12) 48%,transparent 74%)}
+.aura-b{width:min(38vw,480px);height:min(38vw,480px);left:12%;bottom:-8%;background:radial-gradient(circle at 55% 45%,rgba(53,78,228,.16),rgba(141,166,255,.08) 52%,transparent 76%)}
+.aura-dark::before{content:"";position:absolute;width:min(62vw,760px);height:min(62vw,760px);right:4%;top:8%;border-radius:46% 54% 38% 62% / 56% 42% 58% 44%;background:radial-gradient(circle,rgba(244,70,16,.28),rgba(255,130,52,.08) 52%,transparent 76%);filter:blur(72px);transition:background .7s ease,transform 1s var(--ease)}
+.home.in-campus .aura-dark::before{background:radial-gradient(circle,rgba(53,78,228,.34),rgba(141,166,255,.12) 52%,transparent 76%);transform:translate3d(-4%,5%,0) scale(1.06)}
+@media(prefers-reduced-motion:no-preference){
+ .aura-a{animation:auraMorphA 16s ease-in-out infinite alternate}
+ .aura-b{animation:auraMorphB 20s ease-in-out infinite alternate}
+ .aura-dark::before{animation:auraMorphA 18s ease-in-out infinite alternate}
+ @keyframes auraMorphA{
+  0%{border-radius:42% 58% 64% 36% / 48% 39% 61% 52%;transform:translate3d(0,0,0) scale(1) rotate(0deg)}
+  50%{border-radius:61% 39% 46% 54% / 36% 62% 38% 64%;transform:translate3d(-26px,18px,0) scale(1.06) rotate(8deg)}
+  100%{border-radius:49% 51% 62% 38% / 58% 42% 58% 42%;transform:translate3d(18px,-22px,0) scale(.96) rotate(-6deg)}
+ }
+ @keyframes auraMorphB{
+  0%{border-radius:54% 46% 42% 58% / 44% 58% 42% 56%;transform:translate3d(0,0,0) scale(1)}
+  50%{border-radius:38% 62% 58% 42% / 56% 36% 64% 44%;transform:translate3d(34px,-24px,0) scale(1.08)}
+  100%{border-radius:58% 42% 48% 52% / 42% 54% 46% 58%;transform:translate3d(-16px,12px,0) scale(.95)}
+ }
+}
+
+/* 2. Floating Frosted Liquid-Glass Pill Masthead (light alabaster <-> dark obsidian) */
+.home .mast{position:fixed;inset:14px var(--edge) auto;height:52px;margin:0;padding:0 10px 0 20px;border-radius:999px;mix-blend-mode:normal;color:#141412;background:rgba(247,246,241,.58);backdrop-filter:blur(20px) saturate(165%);-webkit-backdrop-filter:blur(20px) saturate(165%);border:1px solid rgba(255,255,255,.78);box-shadow:0 8px 30px rgba(20,20,18,.07),inset 0 1px 0 rgba(255,255,255,.94),inset 0 -1px 0 rgba(20,20,18,.04);z-index:16;transition:background-color .38s ease,border-color .38s ease,color .38s ease,box-shadow .38s ease}
+.home.in-chapter .mast{color:#fff6e8;background:rgba(19,27,32,.56);border-color:rgba(255,255,255,.16);box-shadow:0 14px 38px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(0,0,0,.18)}
+.home .mast nav{gap:4px}
+.home .mast nav a{min-height:36px;padding:0 14px;border-radius:999px;font-size:clamp(14px,1.05vw,16px);transition:background-color .22s ease,color .22s ease}
+.home .mast nav a::after{display:none}
+.home .mast nav a:is(:hover,:focus-visible){background:rgba(20,20,18,.06)}
+.home.in-chapter .mast nav a:is(:hover,:focus-visible){background:rgba(255,255,255,.11)}
+
+/* Subpage frosted capsule masthead */
+body:not(.home) .mast{position:sticky;top:12px;height:54px;margin:12px var(--edge) 0;padding:0 12px 0 20px;border-radius:999px;background:rgba(247,246,241,.68);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border:1px solid rgba(255,255,255,.82);box-shadow:0 8px 26px rgba(20,20,18,.06),inset 0 1px 0 rgba(255,255,255,.95);z-index:16}
+body:not(.home) .mast nav{gap:4px}
+body:not(.home) .mast nav a{min-height:36px;padding:0 14px;border-radius:999px}
+body:not(.home) .mast nav a::after{display:none}
+body:not(.home) .mast nav a[aria-current="page"]{background:rgba(20,20,18,.08);font-weight:560}
+body:not(.home) .mast nav a:is(:hover,:focus-visible){background:rgba(20,20,18,.06)}
+
+/* True signal-orange pulsing dot (no mix-blend-mode hack needed!) */
+.status-dot{width:7px;height:7px;background:#f44610;box-shadow:0 0 0 3px rgba(244,70,16,.2)}
+.home.in-campus .status-dot{background:#8da6ff;box-shadow:0 0 0 3px rgba(141,166,255,.24)}
+
+/* 3. Liquid-Glass Segmented Pill Switcher with Smooth Gliding Bubble (Desktop + Mobile) */
+.home .switcher{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;align-items:center;padding:4px;gap:0;border-radius:999px;background:rgba(255,255,255,.52);backdrop-filter:blur(18px) saturate(165%);-webkit-backdrop-filter:blur(18px) saturate(165%);border:1px solid rgba(255,255,255,.8);box-shadow:0 6px 20px rgba(20,20,18,.07),inset 0 1px 0 rgba(255,255,255,.95);isolation:isolate}
+.home .switcher::before{content:"";position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:999px;background:rgba(255,255,255,.92);box-shadow:0 2px 10px rgba(20,20,18,.12),inset 0 1px 0 #fff;z-index:-1;transition:transform .38s cubic-bezier(.22,1,.36,1),background-color .35s ease,box-shadow .35s ease}
+.home .switcher:has(button:last-child[aria-pressed="true"])::before{transform:translateX(100%)}
+.home .switcher button{height:36px;min-height:36px;padding:0 18px;border-radius:999px;font-size:13.5px;font-weight:560;color:#4e4d48;white-space:nowrap;transition:color .28s ease}
+.home .switcher button::after{display:none!important}
+.home .switcher [aria-pressed=true]{color:#141412}
+
+/* Dark chapter smoked glass switcher with morphing orange / cobalt pill bubble */
+.home .chapter .switcher{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16);box-shadow:0 10px 28px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.2)}
+.home .chapter .switcher::before{background:linear-gradient(135deg,rgba(244,70,16,.92),rgba(235,85,33,.78));box-shadow:0 4px 16px rgba(244,70,16,.42),inset 0 1px 0 rgba(255,214,180,.55)}
+.home.in-campus .chapter .switcher::before{background:linear-gradient(135deg,rgba(53,78,228,.94),rgba(78,108,248,.8));box-shadow:0 4px 16px rgba(53,78,228,.48),inset 0 1px 0 rgba(190,210,255,.55)}
+.home .chapter .switcher button{color:rgba(255,246,232,.72)}
+.home .chapter .switcher [aria-pressed=true]{color:#fff9ed}
+
+/* Keep loupe contrast clean without inverting glass dock */
+.home .cover.loupe:not(.chapter) .hints{mix-blend-mode:normal;color:var(--ink)}
+.home .cover.loupe:not(.chapter) .switcher button{color:#4e4d48}
+.home .cover.loupe:not(.chapter) .switcher [aria-pressed=true]{color:#141412}
+
+/* 4. Frosted Glass Inspect Pill (Desktop + Mobile) */
+.home .cover .inspect{height:38px;bottom:calc(var(--foot) / 2 - 19px);padding:0 16px;border-radius:999px;background:rgba(255,255,255,.58);backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);border:1px solid rgba(255,255,255,.82);box-shadow:0 6px 20px rgba(20,20,18,.07),inset 0 1px 0 rgba(255,255,255,.95);color:#141412;opacity:.92;transition:transform .25s var(--ease),background-color .25s ease,border-color .25s ease,color .25s ease,box-shadow .25s ease}
+.home .cover .inspect:is(:hover,:focus-visible){opacity:1;transform:translateY(-1px);box-shadow:0 10px 26px rgba(20,20,18,.11),inset 0 1px 0 #fff}
+.home .cover .inspect[aria-pressed=true]{background:linear-gradient(135deg,rgba(244,70,16,.92),rgba(235,85,33,.82));border-color:rgba(255,190,150,.55);color:#fff9ed;box-shadow:0 8px 24px rgba(244,70,16,.38),inset 0 1px 0 rgba(255,230,210,.55);opacity:1}
+
+/* 5. Smoked-Glass Architectural Chapter Cards + Cursor Specular Glare */
+.act .feature-copy{top:43%;width:min(44vw,560px);padding:clamp(22px,2.4vw,38px);border-radius:26px;background:linear-gradient(145deg,rgba(255,255,255,.095) 0%,rgba(255,255,255,.028) 100%);backdrop-filter:blur(24px) saturate(155%);-webkit-backdrop-filter:blur(24px) saturate(155%);border:1px solid rgba(255,255,255,.15);box-shadow:0 24px 64px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.24),inset 0 -1px 0 rgba(0,0,0,.18);overflow:hidden;isolation:isolate;transition:border-color .35s ease}
+.act .feature-copy::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(380px circle at var(--gx,28%) var(--gy,18%),rgba(255,200,150,.18),transparent 58%);pointer-events:none;z-index:-1}
+.act .project:last-child .feature-copy::before{background:radial-gradient(380px circle at var(--gx,28%) var(--gy,18%),rgba(141,166,255,.2),transparent 58%)}
+.act #collection .label{margin:0 0 18px;gap:12px}
+.act .label h3{font-size:clamp(42px,6.4vw,92px)}
+.act .project:last-child h3{font-size:clamp(38px,5.5vw,78px)}
+.act #collection .project p{font-size:clamp(17px,1.45vw,24px);line-height:1.36;max-width:34ch;text-shadow:none;color:rgba(255,246,232,.88)}
+.act #collection .project-links{margin-top:22px;gap:12px 18px;font-size:clamp(14.5px,1.08vw,17px);align-items:center}
+.act .demo-action{padding:0 18px;height:42px;border-radius:999px;background:rgba(244,70,16,.2);border:1px solid rgba(255,180,120,.52);color:#ffd2aa!important;display:inline-flex;align-items:center;gap:6px;font-weight:560;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,220,190,.3);transition:background-color .22s ease,transform .22s var(--ease)}
+.act .demo-action:hover{background:rgba(244,70,16,.34);transform:translateY(-1px)}
+.act .demo-action::after{display:none!important}
+.act .project:last-child .demo-action{background:rgba(53,78,228,.28);border-color:rgba(141,166,255,.55);color:#dce6ff!important;box-shadow:inset 0 1px 0 rgba(200,220,255,.32)}
+.act .project:last-child .demo-action:hover{background:rgba(53,78,228,.42)}
+
+/* 6. Soft Glass / Neumorphic Controls & Frosted Dialogs */
+.option{border-radius:14px;background:rgba(255,255,255,.68);border:1px solid rgba(255,255,255,.9);box-shadow:0 6px 18px rgba(20,20,18,.06),inset 0 1px 0 #fff;transition:transform .2s var(--ease),box-shadow .22s ease,background-color .22s ease,color .22s ease,border-color .22s ease}
+.option:hover{transform:translateY(-2px);border-color:rgba(20,20,18,.18);box-shadow:0 12px 24px rgba(20,20,18,.09),inset 0 1px 0 #fff}
+.option[aria-pressed="true"]{background:linear-gradient(145deg,#232320,#11110f);border-color:#141412;color:#f7f6f1;box-shadow:inset 0 2px 6px rgba(0,0,0,.35),0 6px 18px rgba(20,20,18,.18);transform:none}
+#command,#insight{border-radius:14px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 6px 22px rgba(20,20,18,.05)}
+#command{background:rgba(235,233,225,.78);border:1px solid rgba(20,20,18,.08)}
+#insight{border:1px solid rgba(20,20,18,.06)}
+#insight.is-ok{border-left:3px solid #354ee4;background:rgba(225,232,250,.76)}
+#insight.is-low{border-left:3px solid #f44610;background:rgba(253,235,227,.82)}
+dialog{border-radius:24px;background:rgba(247,246,241,.88);backdrop-filter:blur(26px) saturate(160%);-webkit-backdrop-filter:blur(26px) saturate(160%);border:1px solid rgba(255,255,255,.85);box-shadow:0 36px 100px rgba(8,10,14,.32),inset 0 1px 0 rgba(255,255,255,.95)}
+dialog::backdrop{background:rgba(13,18,23,.52);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.window-title{background:rgba(247,246,241,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.window-title button{border-radius:999px;padding:0 14px;background:rgba(20,20,18,.06);transition:background-color .2s ease}
+.window-title button:hover{background:rgba(20,20,18,.12)}
+
+/* Mobile overrides for the Glassmorphism layer */
+@media (max-width:760px) and (orientation:portrait),(max-width:549px),(max-aspect-ratio:4/5){
+ .home .mast{inset:10px 14px auto;height:48px;padding:0 6px 0 16px}
+ .home .mast nav{gap:2px}
+ .home .mast nav a{min-height:34px;padding:0 10px;font-size:13px}
+ body:not(.home) .mast{top:10px;height:48px;margin:10px 14px 0;padding:0 6px 0 16px}
+ body:not(.home) .mast nav a{min-height:34px;padding:0 10px;font-size:13px}
+ .home .cover .inspect{top:calc(49svh + min(41vw,19.5svh) - 2px);bottom:auto;height:36px;padding:0 14px}
+ .home .hints{background:rgba(247,246,241,.68);backdrop-filter:blur(20px) saturate(165%);-webkit-backdrop-filter:blur(20px) saturate(165%);border-top:1px solid rgba(255,255,255,.78)}
+ .home .cover.chapter .hints{background:rgba(16,23,28,.66);border-top-color:rgba(255,255,255,.12)}
+ .home .switcher button{height:32px;min-height:32px;padding:0 13px;font-size:12.5px}
+ .act .feature-copy{top:auto;left:14px;right:14px;width:auto;bottom:calc(var(--foot) + 16px + env(safe-area-inset-bottom,0px));padding:18px 18px 16px;border-radius:22px}
+ .act #collection .label{margin:0 0 8px;gap:6px}
+ .act .label h3{font-size:clamp(34px,10.2vw,46px)}
+ .act .project:last-child h3{font-size:clamp(31px,9.4vw,42px)}
+ .act #collection .project p{font-size:clamp(15px,4.1vw,17.5px);line-height:1.34}
+ .act #collection .project-links{margin-top:14px}
+ .act .demo-action{height:40px;padding:0 15px;font-size:13.5px}
+ .aura-a{width:88vw;height:88vw;right:-14%;top:22%}
+ .aura-b{width:70vw;height:70vw;left:-16%;bottom:6%}
+}
+@media(max-width:370px){
+ .home .mast nav a{padding:0 8px;font-size:12.5px}
+ .home .switcher button{padding:0 11px;font-size:12px}
+ .act .feature-copy{padding:15px 15px 14px}
+}
+@media(prefers-reduced-motion:reduce){
+ .aura-orb,.aura-dark::before{animation:none!important}
+ .home .switcher::before{transition:none}
+}
+
