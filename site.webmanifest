@@ -1,6 +1,6 @@
 {
-  "name": "Veda AI Labs",
-  "short_name": "Veda AI Labs",
+  "name": "Veda Lab",
+  "short_name": "Veda Lab",
   "description": "Independent AI research initiative by Vibhansh Bamnia. Veda-8B reasoning model and CampusOne Android app.",
   "start_url": "/",
   "display": "standalone",

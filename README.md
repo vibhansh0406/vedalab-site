@@ -1,4 +1,4 @@
-# Veda AI Labs (`vedalab.pages.dev`)
+# Veda Lab (`vedalab.pages.dev`)
 
 Official source repository for **[vedalab.pages.dev](https://vedalab.pages.dev/)** — built by **Vibhansh Bamnia**.
 

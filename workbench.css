@@ -12,12 +12,12 @@
 .draft-board{clip-path:var(--cut);background-color:var(--graphite);background-image:linear-gradient(#accade0b 1px,transparent 1px),linear-gradient(90deg,#accade0b 1px,transparent 1px),radial-gradient(circle,#a5c4d255 1px,transparent 1.4px),radial-gradient(ellipse at 76% 43%,#31414c,transparent 64%);background-size:24px 24px,24px 24px,96px 96px,auto;background-position:center}
 .draft-board:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#131b20e0,transparent 68%);opacity:var(--wash,0)}
 .light{z-index:4}
-.home h1,.home .stencil{--type:min(13.2vw,17.2svh);font-size:var(--type);padding:15.5svh 0 0 calc(var(--edge) - .043em);letter-spacing:-.058em;line-height:.85;font-weight:555;white-space:nowrap}
+.home h1,.home .stencil{--type:min(16.9vw,22.8svh);font-size:var(--type);padding:19svh 0 0 calc(var(--edge) - .043em);letter-spacing:-.063em;line-height:.84;font-weight:555;white-space:nowrap}
 .home .word{display:block}
 .home .stencil{clip-path:var(--cut);color:#fff7e8;-webkit-text-stroke:1.8px currentColor;-webkit-text-fill-color:transparent}
-.home .intro p{position:absolute;left:var(--edge);top:calc(15.5svh + min(33.7vw,43.9svh) + 4.2svh);color:var(--ink);margin:0;line-height:1.18;letter-spacing:-.038em;font-size:clamp(20px,min(2.05vw,3.4svh),44px);max-width:34ch}
+.home .intro p{position:absolute;left:var(--edge);top:calc(19svh + min(28.4vw,38.3svh) + 5svh);color:var(--ink);margin:0;line-height:1.14;letter-spacing:-.04em;font-size:clamp(22px,min(2.25vw,3.86svh),52px)}
 .home .intro{z-index:1;opacity:var(--welcome,1)}
-.home .intro p.negative{clip-path:circle(var(--radius) at calc(var(--lx-px,0px) - var(--edge)) calc(var(--ly-px,0px) - 15.5svh - min(33.7vw,43.9svh) - 4.2svh));color:#fff7ea}
+.home .intro p.negative{clip-path:circle(var(--radius) at calc(var(--lx-px,0px) - var(--edge)) calc(var(--ly-px,0px) - 19svh - min(28.4vw,38.3svh) - 5svh));color:#fff7ea}
 .home .scene .stage{width:min(49vw,74svh);position:absolute;left:73.4%;top:49%;transform:translate(-50%,-50%);z-index:2;margin:0}
 .home .stage::before{bottom:4%;height:13%;left:8%;width:85%;filter:blur(10px);background:radial-gradient(ellipse,#22120558,transparent 69%)}
 .home .stage::after{bottom:var(--shade-y,8%);opacity:.78}
@@ -77,10 +77,10 @@
 @media (max-width:760px) and (orientation:portrait),(max-width:549px),(max-aspect-ratio:4/5){
  .desk-track{--distance:235svh}
  .home .mast{font-size:clamp(13px,3.8vw,18px)}
- .home h1,.home .stencil{padding-top:max(82px,11.8svh);font-size:min(13.2vw,9.4svh);letter-spacing:-.05em}
+ .home h1,.home .stencil{padding-top:max(88px,12.4svh);font-size:min(17.5vw,11.6svh);letter-spacing:-.058em}
  .home .word{display:inline}
- .home .intro p{top:73.5%;font-size:clamp(16px,4.35vw,27px);line-height:1.18;max-width:calc(100vw - 2 * var(--edge))}
- .home .intro p.negative{clip-path:circle(var(--radius) at calc(var(--lx-px,0px) - var(--edge)) calc(var(--ly-px,0px) - 73.5svh))}
+ .home .intro p{top:76%;font-size:clamp(17px,4.72vw,30px);line-height:1.15}
+ .home .intro p.negative{clip-path:circle(var(--radius) at calc(var(--lx-px,0px) - var(--edge)) calc(var(--ly-px,0px) - 76svh))}
  .home .scene .stage{width:min(86vw,50svh);left:50%;top:50%}
  .home .word{letter-spacing:-.05em}
  .paper{mask-image:radial-gradient(ellipse 80% 36% at 50% 50%,#000 45%,transparent 100%);background-size:auto,16px 16px}
@@ -98,10 +98,10 @@
 }
 @media(max-height:580px) and (orientation:landscape){
  .home .cover{min-height:320px}
- .home .intro p{font-size:clamp(15px,3.6svh,23px);top:62%}
+ .home .intro p{font-size:clamp(15px,4svh,25px);top:64%}
  .inspect{bottom:calc(6.5svh - 22px)}.inspect span{display:none}
- .home .intro p.negative{clip-path:circle(var(--radius) at calc(var(--lx-px,0px) - var(--edge)) calc(var(--ly-px,0px) - 62svh))}
- .home h1,.home .stencil{padding-top:14svh;font-size:15.5svh}
+ .home .intro p.negative{clip-path:circle(var(--radius) at calc(var(--lx-px,0px) - var(--edge)) calc(var(--ly-px,0px) - 64svh))}
+ .home h1,.home .stencil{padding-top:19svh;font-size:21svh}
  .act #collection .project p{font-size:clamp(14px,3.85svh,19px)}
  .act #collection .label{gap:1.3svh;margin-bottom:2.3svh}
  .act #collection .label span{font-size:13px}

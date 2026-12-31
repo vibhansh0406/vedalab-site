@@ -31,7 +31,7 @@ button[hidden],.touch{display:none}
 .scene{flex:auto;display:grid;grid-template-columns:46% 54%;align-items:center}
 .intro{z-index:1;position:relative;justify-self:start;pointer-events:none}
 .intro a,.intro p,.intro h1{pointer-events:auto}
-.home h1{font-size:min(13.2vw,17.2svh);line-height:.846;letter-spacing:-.052em;font-weight:545;margin-left:-.039em}
+.home h1{font-size:min(17.1vw,24.75svh);line-height:.846;letter-spacing:-.052em;font-weight:545;margin-left:-.039em}
 .word{display:block;white-space:nowrap}
 .word span{display:inline-block}
 .word>span:first-child{margin-right:.012em}
@@ -119,7 +119,7 @@ dd{text-align:right}
  .mast nav{gap:clamp(10px,3vw,27px)}
  .mast nav a:last-child{justify-content:end}
  .scene,.detail .scene{display:flex;flex-direction:column;justify-content:space-evenly;align-items:stretch}
- .home h1{white-space:nowrap;font-size:13vw;line-height:1;word-spacing:-.034em}
+ .home h1{white-space:nowrap;font-size:17.64vw;line-height:1;word-spacing:-.034em}
  .word{display:inline}.word:nth-child(2){margin:0}
  .stage::before{bottom:6%;filter:blur(7px)}
  .intro{padding-top:clamp(16px,2.5svh,46px);align-self:stretch}
@@ -168,7 +168,7 @@ dd{text-align:right}
  :root{--head:55px;--foot:55px}
  .scene,.detail .scene{display:grid;grid-template-columns:50% 50%;align-items:center}
  .intro{padding:20px 0;align-self:center}
- .home h1{font-size:min(13.2vw,16.5svh);line-height:.83}
+ .home h1{font-size:min(16.3vw,23svh);line-height:.83}
  .word{display:block}
  .stage,.detail .stage{width:min(50vw,73svh);margin:0}
  .intro p,.detail .intro p{margin-top:22px;font-size:18px;max-width:26ch}

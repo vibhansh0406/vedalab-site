@@ -1,4 +1,4 @@
-name: Deploy Veda AI Labs to Cloudflare Pages
+name: Deploy Veda Lab to Cloudflare Pages
 
 on:
   push:
