@@ -1,5 +1,3 @@
-import {defaults, model, project} from './device.mjs';
-
 const homeBody = document.body.classList.contains('home');
 const track = document.querySelector('.desk-track');
 const cover = track?.querySelector('.cover');
@@ -21,11 +19,40 @@ function smooth(a, b, x) {
   return t * t * (3 - 2 * t);
 }
 
+function makeIcon(ns, isDark) {
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('viewBox', '0 0 20 20');
+  svg.setAttribute('width', '16');
+  svg.setAttribute('height', '16');
+  svg.setAttribute('fill', 'none');
+  svg.setAttribute('stroke', 'currentColor');
+  svg.setAttribute('stroke-width', '1.6');
+  svg.setAttribute('stroke-linecap', 'round');
+  svg.setAttribute('stroke-linejoin', 'round');
+  svg.setAttribute('aria-hidden', 'true');
+  if (isDark) {
+    // Sun icon (switch back to Daylight)
+    const sun = document.createElementNS(ns, 'circle');
+    sun.setAttribute('cx', '10');
+    sun.setAttribute('cy', '10');
+    sun.setAttribute('r', '3.6');
+    const rays = document.createElementNS(ns, 'path');
+    rays.setAttribute('d', 'M10 2.5v1.8M10 15.7v1.8M2.5 10h1.8M15.7 10h1.8M4.7 4.7l1.3 1.3M14 14l1.3 1.3M15.3 4.7L14 6M6 14l-1.3 1.3');
+    svg.append(sun, rays);
+  } else {
+    // Crescent moon + sparkle (switch to Obsidian Glass)
+    const moon = document.createElementNS(ns, 'path');
+    moon.setAttribute('d', 'M15.6 12.1A6 6 0 0 1 7.9 4.4a6 6 0 1 0 7.7 7.7Z');
+    svg.append(moon);
+  }
+  return svg;
+}
+
 function initWorkbench() {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const canAnimate = () => !reduced.matches && !navigator.connection?.saveData;
 
-  // 1. Add paper dot texture, PCB routing traces, and dark drafting board layers
+  // 1. Paper dot texture, vivid liquid-glass refraction aura orbs, PCB routing & dark drafting board
   const paper = document.createElement('div');
   paper.className = 'paper';
   paper.setAttribute('aria-hidden', 'true');
@@ -42,11 +69,16 @@ function initWorkbench() {
   const auraLight = document.createElement('div');
   auraLight.className = 'aura-layer';
   auraLight.setAttribute('aria-hidden', 'true');
-  for (const cls of ['aura-orb aura-a', 'aura-orb aura-b']) {
+  for (const cls of ['aura-orb aura-a', 'aura-orb aura-b', 'aura-orb aura-c']) {
     const orb = document.createElement('span');
     orb.className = cls;
     auraLight.append(orb);
   }
+
+  const cursorLens = document.createElement('span');
+  cursorLens.className = 'cursor-lens';
+  cursorLens.setAttribute('aria-hidden', 'true');
+  auraLight.append(cursorLens);
 
   const routing = buildRoutingLayer();
   const light = document.createElement('div');
@@ -56,24 +88,7 @@ function initWorkbench() {
   cover.prepend(paper, auraLight, draft, routing);
   cover.append(light);
 
-  // 2. Add decorative stencil outline (div, not duplicate h1) & negative subtitle for circular spotlight
-  const h1 = intro.querySelector('h1');
-  const sub = intro.querySelector('p');
-  if (h1 && !intro.querySelector('.stencil')) {
-    const stencil = document.createElement('div');
-    stencil.className = 'stencil';
-    stencil.setAttribute('aria-hidden', 'true');
-    for (const node of h1.childNodes) stencil.append(node.cloneNode(true));
-    intro.append(stencil);
-  }
-  if (sub && !intro.querySelector('p.negative')) {
-    const neg = sub.cloneNode(true);
-    neg.className = 'negative';
-    neg.setAttribute('aria-hidden', 'true');
-    intro.append(neg);
-  }
-
-  // Hairline scroll progress rail pinned cleanly to top of viewport
+  // 2. Hairline scroll progress rail pinned cleanly to top of viewport
   const rail = document.createElement('div');
   rail.className = 'scroll-rail';
   rail.setAttribute('aria-hidden', 'true');
@@ -88,240 +103,66 @@ function initWorkbench() {
     byline.append(dot);
   }
 
-  // 3. Build blueprint wireframe canvas inside terminal for "Inspect" X-ray loupe
-  const drawing = document.createElement('canvas');
-  drawing.className = 'drawing';
-  drawing.setAttribute('aria-hidden', 'true');
-  terminal.append(drawing);
+  // 3. Replace X-ray with Liquid-Glass Atmosphere Mode Toggle (Daylight <-> Obsidian Glass)
+  const ns = 'http://www.w3.org/2000/svg';
+  const modeBtn = document.createElement('button');
+  modeBtn.type = 'button';
+  modeBtn.className = 'glass-mode';
+  modeBtn.setAttribute('aria-pressed', 'false');
+  modeBtn.setAttribute('aria-label', 'Switch to Obsidian dark glass mode');
+  const modeLabel = document.createElement('span');
+  modeLabel.textContent = 'Obsidian';
+  modeBtn.append(makeIcon(ns, false), modeLabel);
+  cover.append(modeBtn);
 
-  const inspectBtn = document.createElement('button');
-  inspectBtn.type = 'button';
-  inspectBtn.className = 'inspect';
-  inspectBtn.setAttribute('aria-pressed', 'false');
-  {
-    const ns = 'http://www.w3.org/2000/svg';
-    const icon = document.createElementNS(ns, 'svg');
-    icon.setAttribute('viewBox', '0 0 20 20');
-    icon.setAttribute('width', '18');
-    icon.setAttribute('height', '18');
-    icon.setAttribute('fill', 'none');
-    icon.setAttribute('stroke', 'currentColor');
-    icon.setAttribute('stroke-width', '1.5');
-    icon.setAttribute('aria-hidden', 'true');
-    const c = document.createElementNS(ns, 'circle');
-    c.setAttribute('cx', '8.5');
-    c.setAttribute('cy', '8.5');
-    c.setAttribute('r', '5.5');
-    const p1 = document.createElementNS(ns, 'path');
-    p1.setAttribute('d', 'M12.7 12.7L17.5 17.5');
-    p1.setAttribute('stroke-linecap', 'round');
-    const p2 = document.createElementNS(ns, 'path');
-    p2.setAttribute('d', 'M6.5 8.5h4M8.5 6.5v4');
-    p2.setAttribute('stroke-linecap', 'round');
-    icon.append(c, p1, p2);
-    const txt = document.createElement('span');
-    txt.textContent = 'Inspect';
-    inspectBtn.append(icon, txt);
-  }
-  cover.append(inspectBtn);
-
-  let inspecting = false;
-  let loupeActive = false;
-  let wireMesh = null;
-
-  function drawBlueprint() {
-    const rect = terminal.getBoundingClientRect();
-    const dpr = Math.min(2, devicePixelRatio || 1);
-    const size = Math.max(240, Math.round((rect.width || 480) * dpr));
-    if (drawing.width !== size || drawing.height !== size) {
-      drawing.width = size;
-      drawing.height = size;
-    }
-    const g = drawing.getContext('2d');
-    if (!g) return;
-    g.clearRect(0, 0, size, size);
-
-    // Rich drafting-board blueprint base inside X-ray disc
-    g.fillStyle = '#131c22';
-    g.fillRect(0, 0, size, size);
-
-    // Minor & major blueprint grid
-    const minor = Math.max(16, Math.round(size / 24));
-    g.strokeStyle = 'rgba(172, 202, 222, 0.08)';
-    g.lineWidth = 1;
-    g.beginPath();
-    for (let p = minor; p < size; p += minor) {
-      g.moveTo(p, 0);
-      g.lineTo(p, size);
-      g.moveTo(0, p);
-      g.lineTo(size, p);
-    }
-    g.stroke();
-
-    const major = minor * 4;
-    g.fillStyle = 'rgba(165, 196, 210, 0.42)';
-    for (let y = major; y < size; y += major) {
-      for (let x = major; x < size; x += major) {
-        g.beginPath();
-        g.arc(x, y, Math.max(1, size / 420), 0, Math.PI * 2);
-        g.fill();
-      }
-    }
-
-    if (!wireMesh) wireMesh = model(0);
-    const projected = project(wireMesh, defaults[0], 0);
-    const ids = wireMesh.ids;
-
-    // Clean two-pass CAD wireframe: structural silhouette (cool slate) + fine hardware detail (amber)
-    let minX = size, minY = size, maxX = 0, maxY = 0;
-    const fineEdgeSq = (size * 0.085) ** 2;
-    const structEdgeSq = (size * 0.34) ** 2;
-    const structEdges = [];
-    const fineEdges = [];
-    for (let i = 0; i < ids.length; i += 3) {
-      const a = ids[i] * 6;
-      const b = ids[i + 1] * 6;
-      const c = ids[i + 2] * 6;
-      const ax = projected[a] * size;
-      const ay = projected[a + 1] * size;
-      const bx = projected[b] * size;
-      const by = projected[b + 1] * size;
-      const cx = projected[c] * size;
-      const cy = projected[c + 1] * size;
-      if (ax < minX) minX = ax;
-      if (ay < minY) minY = ay;
-      if (ax > maxX) maxX = ax;
-      if (ay > maxY) maxY = ay;
-      const area = Math.abs((bx - ax) * (cy - ay) - (cx - ax) * (by - ay));
-      if (area < 0.8) continue;
-      const dab = (bx - ax) ** 2 + (by - ay) ** 2;
-      const dbc = (cx - bx) ** 2 + (cy - by) ** 2;
-      const dca = (ax - cx) ** 2 + (ay - cy) ** 2;
-      const maxD = Math.max(dab, dbc, dca);
-      if (maxD > structEdgeSq) continue;
-      const minD = Math.min(dab, dbc, dca);
-      const isFine = maxD <= fineEdgeSq;
-      const dropHyp = !isFine || maxD > minD * 1.18;
-      const bucket = isFine ? fineEdges : structEdges;
-      if (!dropHyp || dab < maxD) bucket.push(ax, ay, bx, by);
-      if (!dropHyp || dbc < maxD) bucket.push(bx, by, cx, cy);
-      if (!dropHyp || dca < maxD) bucket.push(cx, cy, ax, ay);
-    }
-
-    g.strokeStyle = 'rgba(141, 166, 255, 0.24)';
-    g.lineWidth = Math.max(0.7, size / 760);
-    g.beginPath();
-    for (let i = 0; i < structEdges.length; i += 4) {
-      g.moveTo(structEdges[i], structEdges[i + 1]);
-      g.lineTo(structEdges[i + 2], structEdges[i + 3]);
-    }
-    g.stroke();
-
-    g.strokeStyle = 'rgba(255, 180, 120, 0.56)';
-    g.lineWidth = Math.max(0.7, size / 760);
-    g.beginPath();
-    for (let i = 0; i < fineEdges.length; i += 4) {
-      g.moveTo(fineEdges[i], fineEdges[i + 1]);
-      g.lineTo(fineEdges[i + 2], fineEdges[i + 3]);
-    }
-    g.stroke();
-
-    // Subtle target reticle & safe-zone dimension callouts centered inside the circular lens
-    const cxMid = size * 0.5;
-    const cyMid = size * 0.5;
-    const safeR = size * 0.39;
-    g.save();
-    g.setLineDash([Math.max(4, size / 90), Math.max(4, size / 90)]);
-    g.strokeStyle = 'rgba(141, 166, 255, 0.35)';
-    g.lineWidth = Math.max(1, size / 700);
-    g.beginPath();
-    g.arc(cxMid, cyMid, safeR, 0, Math.PI * 2);
-    g.stroke();
-    g.restore();
-
-    const pad = Math.round(size * 0.03);
-    const bx0 = Math.max(pad, minX - pad * 0.35);
-    const by0 = Math.max(pad, minY - pad * 0.35);
-    const bx1 = Math.min(size - pad, maxX + pad * 0.35);
-    const by1 = Math.min(size - pad, maxY + pad * 0.35);
-    g.strokeStyle = 'rgba(244, 70, 16, 0.72)';
-    g.lineWidth = Math.max(1.2, size / 500);
-    const arm = Math.max(6, size * 0.018);
-    for (const [rx, ry] of [[bx0, by0], [bx1, by0], [bx0, by1], [bx1, by1]]) {
-      g.beginPath();
-      g.moveTo(rx - arm, ry);
-      g.lineTo(rx + arm, ry);
-      g.moveTo(rx, ry - arm);
-      g.lineTo(rx, ry + arm);
-      g.stroke();
-    }
-
-    const fontSize = Math.max(10, Math.round(size / 44));
-    g.font = `600 ${fontSize}px ui-monospace, SFMono-Regular, monospace`;
-    g.textAlign = 'center';
-    g.textBaseline = 'middle';
-
-    const drawPill = (text, y, textColor) => {
-      const tw = g.measureText(text).width;
-      const px = 10;
-      const ph = fontSize + 8;
-      g.fillStyle = 'rgba(19, 28, 34, 0.84)';
-      g.fillRect(cxMid - tw / 2 - px, y - ph / 2, tw + px * 2, ph);
-      g.fillStyle = textColor;
-      g.fillText(text, cxMid, y);
-    };
-
-    drawPill('UNIT: VEDA-WS01 // CRT', size * 0.14, 'rgba(255, 246, 232, 0.9)');
-    drawPill('MESH: 45.3K VTX · MECH-KB', size * 0.87, 'rgba(163, 204, 255, 0.95)');
-  }
-
-  function setInspect(next) {
-    inspecting = next;
-    inspectBtn.setAttribute('aria-pressed', String(inspecting));
-    terminal.classList.toggle('inspecting', inspecting);
-    cover.classList.toggle('loupe', inspecting);
-    if (inspecting) {
-      drawBlueprint();
-      terminal.style.setProperty('--ix', '50%');
-      terminal.style.setProperty('--iy', '50%');
-      terminal.style.setProperty('--ir', '44%');
-    } else {
-      terminal.style.removeProperty('--ir');
-    }
+  let obsidian = false;
+  function setObsidian(next) {
+    obsidian = next;
+    modeBtn.setAttribute('aria-pressed', String(obsidian));
+    modeBtn.setAttribute(
+      'aria-label',
+      obsidian ? 'Switch to Daylight glass mode' : 'Switch to Obsidian dark glass mode'
+    );
+    document.body.classList.toggle('glass-obsidian', obsidian);
+    modeBtn.replaceChildren(makeIcon(ns, obsidian), modeLabel);
+    modeLabel.textContent = obsidian ? 'Daylight' : 'Obsidian';
     updateFrame();
   }
+  modeBtn.addEventListener('click', () => setObsidian(!obsidian));
 
-  inspectBtn.addEventListener('click', () => setInspect(!inspecting));
-
+  // Optical glass cursor halo + gentle CRT parallax drift (no harsh loupe cutout)
+  let pxOff = 0;
+  let pyOff = 0;
   cover.addEventListener('pointermove', (e) => {
     if (e.pointerType !== 'mouse' || !canAnimate()) return;
     if (e.clientX <= 4 && e.clientY <= 4) return;
     const crect = cover.getBoundingClientRect();
-    const px = e.clientX - crect.left;
-    const py = e.clientY - crect.top;
-    cover.dataset.mx = String(px);
-    cover.dataset.my = String(py);
-
-    if (inspecting) {
-      const trect = terminal.getBoundingClientRect();
-      const ix = clamp(((e.clientX - trect.left) / Math.max(trect.width, 1)) * 100, 5, 95);
-      const iy = clamp(((e.clientY - trect.top) / Math.max(trect.height, 1)) * 100, 5, 95);
-      terminal.style.setProperty('--ix', `${ix.toFixed(1)}%`);
-      terminal.style.setProperty('--iy', `${iy.toFixed(1)}%`);
-      terminal.style.setProperty('--ir', '30%');
-    }
-
-    if (scrollProgress() < 0.08) {
-      loupeActive = true;
-      updateFrame();
-    }
+    const mx = e.clientX - crect.left;
+    const my = e.clientY - crect.top;
+    cover.style.setProperty('--mx', `${((mx / Math.max(crect.width, 1)) * 100).toFixed(1)}%`);
+    cover.style.setProperty('--my', `${((my / Math.max(crect.height, 1)) * 100).toFixed(1)}%`);
+    cover.classList.add('has-pointer');
+    pxOff = ((mx / Math.max(crect.width, 1)) - 0.5) * 14;
+    pyOff = ((my / Math.max(crect.height, 1)) - 0.5) * 10;
+    if (scrollProgress() < 0.14) scheduleUpdate();
   });
 
   cover.addEventListener('pointerleave', () => {
-    loupeActive = false;
-    if (!inspecting) cover.classList.remove('loupe');
-    updateFrame();
+    cover.classList.remove('has-pointer');
+    pxOff = 0;
+    pyOff = 0;
+    if (scrollProgress() < 0.14) scheduleUpdate();
   });
+
+  // Specular rim sheen on floating frosted masthead capsule
+  const mast = document.querySelector('.home .mast');
+  if (mast) {
+    mast.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse' || !canAnimate()) return;
+      const r = mast.getBoundingClientRect();
+      mast.style.setProperty('--mgx', `${(((e.clientX - r.left) / Math.max(r.width, 1)) * 100).toFixed(1)}%`);
+    });
+  }
 
   // 4. Restructure #work into sticky #collection stage + scroll landmark anchors
   const workSection = track.querySelector('#work');
@@ -492,18 +333,11 @@ function initWorkbench() {
     let lxPx = vw * 0.54;
     let lyPx = vh * 0.41;
 
-    if (mobile) loupeActive = false;
     if (u > 0.015) {
       const revealT = smooth(0.015, 0.27, u);
       r = revealT * maxR;
       lxPx = vw * (0.54 + (0.5 - 0.54) * revealT);
       lyPx = vh * (0.41 + (0.5 - 0.41) * revealT);
-    } else if (inspecting) {
-      r = 0;
-    } else if (loupeActive) {
-      r = 120;
-      lxPx = Number(cover.dataset.mx || vw * 0.54);
-      lyPx = Number(cover.dataset.my || vh * 0.41);
     }
 
     cover.style.setProperty('--radius', `${r.toFixed(1)}px`);
@@ -515,7 +349,6 @@ function initWorkbench() {
     const wash = smooth(0.14, 0.32, u);
     cover.style.setProperty('--wash', wash.toFixed(4));
     cover.classList.toggle('chapter', u > 0.15);
-    cover.classList.toggle('loupe', !inspecting && loupeActive && u <= 0.15);
 
     // Update top hairline progress rail, glass masthead polarity & living status dot color
     const trackRectNow = track.getBoundingClientRect();
@@ -527,11 +360,12 @@ function initWorkbench() {
     document.body.classList.toggle('in-campus', u >= 0.60 && !pastTrack);
     document.body.classList.toggle('in-about', pastTrack);
 
-    // Workstation .stage transform (home hero -> docked top-left mini terminal)
+    // Workstation .stage transform (home hero w/ subtle pointer parallax -> docked top-left mini terminal)
     const stageSize = stage.offsetWidth || 400;
     const dockT = smooth(0.10, 0.34, u);
-    const startCx = mobile ? vw * 0.5 : vw * 0.734;
-    const startCy = mobile ? vh * 0.49 : vh * 0.49;
+    const parallax = mobile ? 0 : (1 - dockT);
+    const startCx = (mobile ? vw * 0.5 : vw * 0.734) + pxOff * parallax;
+    const startCy = vh * 0.49 + pyOff * parallax;
 
     const edge = clamp(vw * 0.044, 20, 136);
     const dockScale = mobile
@@ -625,10 +459,7 @@ function initWorkbench() {
   }
 
   addEventListener('scroll', scheduleUpdate, {passive: true});
-  addEventListener('resize', () => {
-    if (inspecting) drawBlueprint();
-    scheduleUpdate();
-  });
+  addEventListener('resize', scheduleUpdate);
   reduced.addEventListener?.('change', scheduleUpdate);
   requestAnimationFrame(updateFrame);
 }
