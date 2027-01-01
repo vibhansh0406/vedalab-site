@@ -17,7 +17,8 @@ with sync_playwright() as p:
             page.locator('h1').wait_for()
             assert page.locator('h1').count()==1
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (label,path)
-            assert page.locator('a[href="https://www.linkedin.com/in/vibhansh-x/"]').count()==1
+            assert page.locator('a[href="https://www.linkedin.com/in/vibhansh-x/"]').count()>=1
+            assert page.locator('.mast .status-dot').count()==1
             assert page.locator('canvas').count()==0
             assert page.locator('script[src$="workbench.mjs"],script[src$="studio.mjs"]').count()==0
             if path=='/veda-8b/':
@@ -32,7 +33,30 @@ with sync_playwright() as p:
             if path=='/':
                 assert page.locator('a[href="https://campusonehnbgu.pages.dev/"]').count()==1
                 assert page.locator('.artifact .plate').count()==3
+                assert page.locator('#about-title').inner_text().startswith('Vibhansh')
+                assert 'Zoology' in page.locator('.academic-record').inner_text()
+                assert 'Geology' in page.locator('.academic-record').inner_text()
+                assert 'Microbiology' in page.locator('.academic-record').inner_text()
                 page.screenshot(path=f'_visual-check/{label}.png',full_page=True,animations='disabled')
+                samples=[]
+                for stage,progress in [('initial',0),('assemble',.25),('explode',.72)]:
+                    page.evaluate("""p=>{const t=document.querySelector('.opening-track'); window.scrollTo({top:t.offsetTop+(t.offsetHeight-innerHeight)*p,behavior:'instant'})}""",progress)
+                    page.wait_for_timeout(120)
+                    samples.append(page.locator('.plate-2').evaluate("el=>getComputedStyle(el).translate"))
+                    page.screenshot(path=f'_visual-check/{label}-scroll-{stage}.png')
+                print(f'Scroll layer transforms {label}: {samples}')
+                assert len(set(samples))==3, samples
+                values=[float(s.split()[-1].replace('px','')) for s in samples]
+                assert max(values)-min(values)>65, values
+                for selector,animated,tag in [('.model-visual','.quant-4','model'),('.campus-visual','.device-shell','campus')]:
+                    transforms=[]
+                    for stage,position in [('enter',.85),('center',.18)]:
+                        page.locator(selector).evaluate("""(el,p)=>{window.scrollTo({top:el.getBoundingClientRect().top+scrollY-innerHeight*p,behavior:'instant'})}""",position)
+                        page.wait_for_timeout(120)
+                        transforms.append(page.locator(animated).evaluate("el=>getComputedStyle(el).transform"))
+                        page.screenshot(path=f'_visual-check/{label}-{tag}-{stage}.png')
+                    assert transforms[0]!=transforms[1], (selector,transforms)
+                page.evaluate("window.scrollTo({top:0,behavior:'instant'})")
                 page.locator('[data-assemble]').click()
                 assert page.locator('[data-assemble]').get_attribute('aria-pressed')=='true'
                 assert page.locator('[data-rig-status]').inner_text()=='Assembled conceptual view'
