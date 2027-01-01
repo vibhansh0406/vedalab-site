@@ -1,0 +1,40 @@
+name: GA4 consent preview (no deploy)
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'ga4-consent.js'
+      - 'tests/ga4_consent_smoke.py'
+      - '_headers'
+      - '.github/workflows/ga4-consent-preview.yml'
+permissions:
+  contents: read
+jobs:
+  consent-preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Stage public files
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p _dist
+          cp -a index.html 404.html BingSiteAuth.xml googlef74d89dabeb86ace.html \
+            _headers apple-touch-icon.png icon-192.png icon-512.png \
+            copy.js ga4-consent.js device.mjs editorial.css cinema.css cinema.mjs experiments.mjs \
+            favicon.ico favicon.svg renderer.mjs robots.txt site.webmanifest \
+            sitemap.xml studio.css studio.mjs workbench.css workbench.mjs \
+            .well-known about assets campusone studio veda-8b _dist/
+      - name: Test responsive and consent behavior without deployment
+        run: |
+          python -m pip install playwright==1.66.1
+          python tests/mobile_smoke.py
+          python tests/ga4_consent_smoke.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ga4-consent-preview
+          path: _visual-check/
+          retention-days: 7
