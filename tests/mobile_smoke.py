@@ -31,7 +31,26 @@ with sync_playwright() as p:
                 assert 'Enter your attendance' in page.locator('#insight').inner_text()
             if path=='/':
                 assert page.locator('a[href="https://campusonehnbgu.pages.dev/"]').count()==1
-                page.screenshot(path=f'_visual-check/{label}.png',full_page=True)
+                assert page.locator('.artifact .plate').count()==3
+                page.screenshot(path=f'_visual-check/{label}.png',full_page=True,animations='disabled')
+                page.locator('[data-assemble]').click()
+                assert page.locator('[data-assemble]').get_attribute('aria-pressed')=='true'
+                assert page.locator('[data-rig-status]').inner_text()=='Assembled conceptual view'
+                page.locator('[data-assemble]').click()
+                assert page.locator('[data-assemble]').get_attribute('aria-pressed')=='false'
+                page.locator('[data-device-toggle="notice"]').click()
+                assert page.locator('[data-device-view="notice"]').is_visible()
+                assert not page.locator('[data-device-view="attendance"]').is_visible()
+                page.locator('[data-device-toggle="attendance"]').click()
+                assert page.locator('[data-device-view="attendance"]').is_visible()
+                page.locator('#work').scroll_into_view_if_needed()
+                assert page.evaluate('window.scrollY > 0')
+                assert page.locator('.model-visual').evaluate("el => getComputedStyle(el).animationName") != 'none'
+                page.emulate_media(reduced_motion='reduce')
+                assert page.locator('.model-visual').evaluate("el => getComputedStyle(el).animationName") == 'none'
+                page.emulate_media(reduced_motion='no-preference')
+                page.locator('.instrument').scroll_into_view_if_needed()
+                page.screenshot(path=f'_visual-check/{label}-instrument.png',animations='disabled')
             print(f'PASS {label} {path}: no horizontal overflow, core links and tools available.')
         assert not errors, errors
         page.close()
