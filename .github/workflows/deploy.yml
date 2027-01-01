@@ -2,7 +2,7 @@ name: Deploy Veda Lab to Cloudflare Pages
 
 on:
   push:
-    branches: [main, 'perf/cinematic-v2-20270101']
+    branches: [main, 'perf/veda-motion-brand-20270101']
     paths-ignore:
       - "README.md"
       - ".gitignore"
