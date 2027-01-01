@@ -41,8 +41,9 @@ with sync_playwright() as p:
         page.locator('[data-ga4-deny]').click()
         assert len(requests)==0
         assert page.evaluate('localStorage.getItem("vedalab.ga4.consent.v1")')=='no'
-        page.locator('[data-ga4-allow]').click()
-        page.wait_for_function('document.querySelector("script[src*=\"googletagmanager.com/gtag/js\"]") !== null')
+        with page.expect_request('https://www.googletagmanager.com/**'):
+            page.locator('[data-ga4-allow]').click()
+        page.locator('script[src*="googletagmanager.com/gtag/js"]').wait_for(state='attached')
         assert len(requests)==1, (label,requests)
         assert page.evaluate('window["ga-disable-G-G26GW8KC9R"]') is False
         event = page.evaluate('Array.from(window.dataLayer).map(x => Array.from(x)).find(x => x[0]==="event")')
