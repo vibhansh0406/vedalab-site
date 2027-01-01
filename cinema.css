@@ -112,3 +112,6 @@ footer{max-width:1460px}
 @media(min-width:721px) and (prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){@keyframes lift-top{from{translate:0 18px}to{translate:0 -21px}}@keyframes lower-base{from{translate:0 -15px}to{translate:0 23px}}}}
 @media(max-width:400px){.opening h1{font-size:clamp(4.2rem,19vw,5.1rem)}.opening h1>span{margin-left:.13em}.opening h1 .period{margin:0}}
 @media(max-width:720px){.campus-feature .feature-copy h3{font-size:clamp(2.85rem,12.4vw,5rem)}}
+
+/* Footer-only optional analytics settings; no overlay or animation. */
+.ga4-preferences{margin:0 0 16px;padding:15px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;max-width:100%;overflow-wrap:anywhere}.ga4-preferences summary{cursor:pointer;color:var(--paper);font-size:.82rem}.ga4-preferences p{max-width:64ch;margin-top:10px}.ga4-preferences a{text-decoration:underline;text-underline-offset:3px}.ga4-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.ga4-actions button{padding:8px 12px;min-height:44px;font-size:.82rem}.ga4-actions button:disabled{opacity:.45;cursor:default}.ga4-status{font-size:.75rem}
