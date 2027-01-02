@@ -7,7 +7,8 @@ from playwright.sync_api import sync_playwright
 from site_server import serve
 
 SCREENSHOTS = Path("_visual-check")
-SIZES = [(320, 640), (375, 812), (768, 1024), (1280, 720), (1440, 900)]
+SIZES = [(320, 640), (375, 812), (568, 320), (844, 390), (768, 1024),
+         (1280, 720), (1440, 900), (1920, 955)]
 LAYERS = """() => [...document.querySelectorAll('[data-horizon] img')]
     .map(el => new DOMMatrixReadOnly(getComputedStyle(el).transform).m42)"""
 
@@ -32,12 +33,15 @@ def inspect_home(browser, base, width, height):
         link = page.locator(f'[data-horizon] a[href="{href}"]')
         assert link.is_visible() and link.evaluate("""a => {
             const r = a.getBoundingClientRect();
-            return r.top >= 0 && r.bottom <= innerHeight + 1 && r.height >= 44 &&
+            const title = a.querySelector('strong');
+            return title.offsetHeight < 1.5 * parseFloat(getComputedStyle(title).fontSize) &&
+                r.top >= 0 && r.bottom <= innerHeight + 1 && r.height >= 44 &&
                 a.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2));
         }"""), (width, href, link.bounding_box())
     assert page.locator("[data-horizon] img").evaluate_all(
         "imgs => imgs.length === 3 && imgs.every(i => i.naturalWidth === 2400)")
     sun = page.locator(".sun").bounding_box()
+    assert sun["width"] >= .14 * min(width, height), (width, "Missing solar disc", sun)
     assert abs(sun["width"] - sun["height"]) < 1 and 0 <= sun["x"] < width - sun["width"]
     forest = page.locator(".forest").bounding_box()
     assert forest["x"] <= 1 and forest["x"] + forest["width"] >= width - 1, forest
@@ -49,6 +53,8 @@ def inspect_home(browser, base, width, height):
         }
         return true;
     }"""), (width, "Sun clipped by a parent")
+    for route in ("veda-8b", "campusone"):
+        assert page.locator(f'a[href="/{route}/#notes"]').is_visible(), (route, "Project notes")
     for text in ("4.02 GB", "4.48 GB", "4.92 GB", "8.54 GB", "Zoology", "Geology", "Microbiology"):
         assert text in page.locator("main").inner_text()
     assert page.locator('#about-title').inner_text().startswith('Vibhansh')
@@ -103,6 +109,7 @@ def inspect_home(browser, base, width, height):
             page.locator(f'[data-device-toggle="{mode}"]').click()
             assert page.locator(".device").evaluate("el => el.scrollWidth <= el.clientWidth + 1"), mode
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        assert page.locator(".sun").is_visible()
         assert page.locator(".sun").bounding_box()["y"] >= page.locator(".valley").bounding_box()["y"]
     assert not errors, errors
     print(f"PASS {width}x{height}: projects, keyboard, scroll {depths}, reduced motion, demos, copy.")
