@@ -4,14 +4,14 @@
   "description": "Independent AI research and Android development by Vibhansh Bamnia. Veda-8B reasoning model and CampusOne Android app.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f7f6f1",
-  "theme_color": "#f7f6f1",
+  "background_color": "#f6f1e6",
+  "theme_color": "#f6f1e6",
   "icons": [
     {
       "src": "/favicon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
       "src": "/icon-192.png",

@@ -1,34 +1,277 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Veda Lab — Vibhansh Bamnia</title><meta name="description" content="Veda Lab is the independent AI research initiative of Vibhansh Bamnia. Explore the Veda-8B reasoning model and CampusOne Android app."><meta name="theme-color" content="#151714">
-<link rel="canonical" href="https://vedalab.pages.dev/"><meta property="og:url" content="https://vedalab.pages.dev/"><meta property="og:title" content="Veda Lab — Vibhansh Bamnia"><meta property="og:description" content="Veda Lab is the independent AI research initiative of Vibhansh Bamnia. Explore the Veda-8B reasoning model and CampusOne Android app."><meta property="og:type" content="website">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@vibhansh_x"><meta name="twitter:creator" content="@vibhansh_x">
-<meta name="google-site-verification" content="5cGa4ZA29z7egNI9knepchRznS-yiHdEsJXdY0Ie-4E">
-<script type="application/ld+json">{"@context":"https://schema.org","url":"https://vedalab.pages.dev/","@type":"WebSite","name":"Veda Lab","author":{"@type":"Person","name":"Vibhansh Bamnia","url":"https://vedalab.pages.dev/about/","sameAs":["https://www.instagram.com/vibhansh.x/","https://www.linkedin.com/in/vibhansh-x/","https://x.com/vibhansh_x","https://github.com/vibhansh0406","https://huggingface.co/vibhansh"]},"publisher":{"@type":"Organization","name":"Veda Lab","url":"https://vedalab.pages.dev/","logo":{"@type":"ImageObject","url":"https://vedalab.pages.dev/studio/terminal.webp"},"sameAs":["https://github.com/vibhansh0406","https://huggingface.co/vibhansh","https://x.com/vibhansh_x","https://www.instagram.com/vibhansh.x/","https://www.linkedin.com/in/vibhansh-x/"]}}</script>
-<meta property="og:image" content="https://vedalab.pages.dev/studio/terminal.webp"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="1280">
-<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Veda Lab — Vibhansh Bamnia</title>
+  <meta name="description" content="Independent AI research and software by Vibhansh Bamnia. Run Veda-8B locally or explore CampusOne, an Android app for HNBGU students.">
+  <meta name="theme-color" content="#f6f1e6">
+  <meta name="google-site-verification" content="5cGa4ZA29z7egNI9knepchRznS-yiHdEsJXdY0Ie-4E">
+  <link rel="canonical" href="https://vedalab.pages.dev/">
+  <link rel="preload" href="/assets/vendor/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/site.css">
+  <link rel="stylesheet" href="/home.css">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta property="og:url" content="https://vedalab.pages.dev/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Veda Lab — Vibhansh Bamnia">
+  <meta property="og:description" content="Independent AI research and software. Explore Veda-8B and CampusOne.">
+  <meta property="og:image" content="https://vedalab.pages.dev/studio/garhwal.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="An orange sun rising behind snowy peaks and blue forested ridges in Garhwal.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@vibhansh_x">
+  <meta name="twitter:creator" content="@vibhansh_x">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Veda Lab",
+    "url": "https://vedalab.pages.dev/",
+    "author": {
+      "@type": "Person",
+      "name": "Vibhansh Bamnia",
+      "url": "https://vedalab.pages.dev/about/",
+      "sameAs": ["https://www.instagram.com/vibhansh.x/", "https://www.linkedin.com/in/vibhansh-x/", "https://x.com/vibhansh_x", "https://github.com/vibhansh0406", "https://huggingface.co/vibhansh", "https://orcid.org/0009-0004-3986-9755"]
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Veda Lab",
+      "url": "https://vedalab.pages.dev/",
+      "logo": {"@type": "ImageObject", "url": "https://vedalab.pages.dev/icon-512.png"},
+      "sameAs": ["https://github.com/vibhansh0406", "https://huggingface.co/vibhansh", "https://x.com/vibhansh_x", "https://www.instagram.com/vibhansh.x/", "https://www.linkedin.com/in/vibhansh-x/"]
+    }
+  }
+  </script>
+  <script type="module" src="/home.mjs"></script>
+  <script defer src="/copy.js"></script>
+  <script defer src="/ga4-consent.js"></script>
+</head>
+<body id="top" class="home">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast wrap">
+    <a class="wordmark" href="/">Veda Lab<span class="status-dot" aria-hidden="true"></span></a>
+    <nav aria-label="Main">
+      <a href="/#work">Work</a>
+      <a href="/#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="horizon" data-horizon aria-labelledby="opening-title">
+      <div class="intro wrap">
+        <h1 id="opening-title">Veda Lab</h1>
+        <p>Independent AI research and software<br> by <a href="#about">Vibhansh Bamnia</a>.</p>
+      </div>
+      <div class="valley" aria-hidden="true">
+        <div class="print">
+          <div class="sun"></div>
+          <svg class="flock" viewBox="0 0 154 86" fill="currentColor">
+            <path d="M3 57q11-3 18 4 4-6 14-8-10 5-13 12-7-6-19-8Z"/>
+            <path d="M58 38q10-1 14 4 3-5 12-6-8 4-11 9-7-5-15-7Z"/>
+            <path d="M99 57q6-3 12 0 2-4 8-6-5 4-7 9-7-4-13-3Z"/>
+            <path d="M122 12q10 0 14 5 4-4 12-4-8 2-12 7-5-5-14-8Z"/>
+            <path d="M43 78q7-1 10 1 2-4 7-5-4 3-6 8-4-3-11-4Z"/>
+          </svg>
+          <img src="/assets/garhwal/peaks.webp" alt="" class="peaks" width="2400" height="1200" fetchpriority="high">
+          <img src="/assets/garhwal/foothills.webp" alt="" class="foothills" width="2400" height="1200">
+          <img src="/assets/garhwal/forest.webp" alt="" class="forest" width="2400" height="1200">
+        </div>
+      </div>
+      <nav class="project-nav inverse" aria-label="Projects">
+        <div class="wrap">
+          <a href="/veda-8b/">
+            <span class="number" aria-hidden="true">01</span>
+            <strong>Veda-8B</strong><span class="kind">Language model</span>
+            <span class="arrow" aria-hidden="true"></span>
+          </a>
+          <a href="/campusone/">
+            <span class="number" aria-hidden="true">02</span>
+            <strong>CampusOne</strong><span class="kind">Android app</span>
+            <span class="arrow" aria-hidden="true"></span>
+          </a>
+        </div>
+      </nav>
+    </section>
 
+    <section id="work" class="wrap work" aria-labelledby="work-title">
+      <h2 class="label" id="work-title">Selected work</h2>
+      <article class="feature" aria-labelledby="model-title">
+        <div class="feature-copy">
+          <p class="label"><span>01</span> Language model</p>
+          <h3 id="model-title"><a href="/veda-8b/">Veda-8B</a></h3>
+          <p>I fine-tuned Llama 3 8B Instruct to explore how a small model handles logic and code. You can run it on your own computer with llama.cpp.</p>
+          <div class="actions">
+            <a class="button" href="/veda-8b/#builds">Choose a build<span class="arrow" aria-hidden="true"></span></a>
+            <a class="text-link" href="/veda-8b/#notes">Project notes</a>
+          </div>
+          <div class="files">
+            <div class="files-title">
+              <h4>GGUF downloads</h4>
+              <a class="text-link" href="https://huggingface.co/vibhansh/Veda-8B-v1-Cognitive">Model card<span class="arrow" aria-hidden="true"></span></a>
+            </div>
+            <dl>
+              <div><dt>Q3_K_M</dt><dd>4.02 GB</dd></div>
+              <div><dt>IQ4_XS</dt><dd>4.48 GB</dd></div>
+              <div><dt>Q4_K_M</dt><dd>4.92 GB</dd></div>
+              <div><dt>Q8_0</dt><dd>8.54 GB</dd></div>
+            </dl>
+          </div>
+        </div>
+        <figure class="study model-study">
+          <svg class="stack" viewBox="0 0 540 450" role="img" aria-label="An illustration of the model as a stack of contour maps">
+            <defs>
+              <pattern id="mesh" width="26" height="13" patternUnits="userSpaceOnUse">
+                <path d="M0 0 26 13M0 13 26 0" stroke="currentColor" stroke-width=".65" fill="none" opacity=".55"/>
+              </pattern>
+              <path id="plane" d="m270 100 208 104-208 104L62 204Z"/>
+              <g id="sheet">
+                <path d="m62 204v10l208 104 208-104v-10" fill="#0b2636"/>
+                <path d="m62 204v10l208 104v-10" fill="#44687a"/>
+                <use href="#plane" stroke="#0b2636" stroke-width="1.5"/>
+                <use href="#plane" fill="url(#mesh)"/>
+                <g fill="currentColor">
+                  <circle cx="89" cy="204" r="3"/><circle cx="451" cy="204" r="3"/>
+                  <circle cx="270" cy="115" r="3"/><circle cx="270" cy="293" r="3"/>
+                </g>
+              </g>
+              <path id="contour" d="M124 200c-1-22 56-16 67-26s10-27 48-26c48 2 54 18 86 17s20 22 58 29c37 7 36 26 3 34s-40-1-59 9-34 32-82 22c-26-6-25-19-72-27-31-5-49-19-49-32Z"/>
+            </defs>
+            <g stroke="currentColor" stroke-dasharray="3 6" opacity=".65">
+              <path d="M62 52v334M478 52v334M270 0v450"/>
+            </g>
+            <g class="slice lower">
+              <use href="#sheet" fill="#204963" color="#dce8e6"/>
+              <ellipse cx="270" cy="204" rx="73" ry="36.5" fill="#f45a29"/>
+            </g>
+            <g class="slice middle">
+              <use href="#sheet" fill="#91b1bc" color="#0b2636"/>
+              <g fill="none" stroke="#0b2636" stroke-width="2">
+                <ellipse cx="270" cy="204" rx="106" ry="53"/><ellipse cx="270" cy="204" rx="89" ry="44.5"/>
+                <ellipse cx="270" cy="204" rx="73" ry="36.5"/><ellipse cx="270" cy="204" rx="56" ry="28"/>
+              </g>
+            </g>
+            <g class="slice upper">
+              <use href="#sheet" fill="#f6f1e6" color="#0b2636"/>
+              <g stroke="currentColor" stroke-width="2" fill="none">
+                <use href="#contour"/>
+                <use href="#contour" transform="translate(32 24) scale(.88)"/>
+                <use href="#contour" transform="translate(68 51) scale(.75)"/>
+                <use href="#contour" transform="translate(103 77) scale(.62)"/>
+                <use href="#contour" transform="translate(138 103) scale(.49)"/>
+                <use href="#contour" transform="translate(173 130) scale(.36)"/>
+              </g>
+              <ellipse cx="270" cy="204" rx="32" ry="16" fill="#f45a29"/>
+            </g>
+          </svg>
+          <figcaption>
+            <span role="status" data-rig-status>Layers separated</span>
+            <button type="button" data-assemble aria-pressed="false" hidden>Assemble layers</button>
+          </figcaption>
+        </figure>
+      </article>
 
+      <article class="feature campus" aria-labelledby="campus-title">
+        <div class="feature-copy">
+          <p class="label"><span>02</span> Android app</p>
+          <h3 id="campus-title"><a href="/campusone/">CampusOne</a></h3>
+          <p>Between classes at HNB Garhwal University, I wanted one place to check my timetable, attendance and university notices. CampusOne keeps saved information available offline.</p>
+          <div class="actions">
+            <a class="button" href="/campusone/#planner">Try the attendance planner<span class="arrow" aria-hidden="true"></span></a>
+            <a class="text-link" href="/campusone/">Project notes</a>
+          </div>
+          <ul class="resources">
+            <li><a href="https://campusonehnbgu.pages.dev/">Visit CampusOne<span class="arrow" aria-hidden="true"></span></a></li>
+            <li><a href="https://github.com/vibhansh0406/HNBGU_app/releases/latest">Android releases<span class="arrow" aria-hidden="true"></span></a></li>
+            <li><a href="https://github.com/vibhansh0406/HNBGU_app">Source repository<span class="arrow" aria-hidden="true"></span></a></li>
+          </ul>
+        </div>
+        <figure class="study campus-study">
+          <div class="device">
+            <div class="device-title">CampusOne<span class="status-dot" aria-hidden="true"></span></div>
+            <div data-device-view="attendance">
+              <h4>Attendance</h4>
+              <div class="ring">75%</div>
+              <p>15 of 20 classes</p>
+            </div>
+            <div data-device-view="notice" hidden>
+              <h4>Notice board</h4>
+              <ul>
+                <li>Timetable update<span>Life Sciences</span></li>
+                <li>Exam schedule<span>Semester exams</span></li>
+              </ul>
+            </div>
+          </div>
+          <figcaption>
+            <span>Illustrated example</span>
+            <div role="group" aria-label="CampusOne example" hidden>
+              <button type="button" data-device-toggle="attendance" aria-pressed="true">Attendance</button>
+              <button type="button" data-device-toggle="notice" aria-pressed="false">Notices</button>
+            </div>
+          </figcaption>
+        </figure>
+      </article>
+    </section>
 
-
-<link rel="stylesheet" href="/editorial.css"><link rel="stylesheet" href="/cinema.css"><script type="module" src="/cinema.mjs"></script></head><body id="top"><a class="skip" href="#main">Skip to content</a><header class="mast"><a class="byline" href="/">Veda Lab<span class="status-dot" aria-hidden="true"></span></a><nav aria-label="Main"><a href="/#work">Work</a><a href="/#about">About</a><a href="#contact">Contact</a></nav></header><main id="main" class="cinema">
-<div class="opening-track"><section class="opening" aria-labelledby="opening-title">
-<div class="opening-copy"><span class="lab-tag"><span class="signal" aria-hidden="true"></span> Independent research &amp; software</span><h1 id="opening-title" aria-label="Veda Lab">Veda<span>Lab<span class="period" aria-hidden="true"></span></span></h1><p>Ideas from the lab.<br> Built to work outside it.</p><div class="hero-actions"><a class="primary-link" href="#work">Explore the work <span aria-hidden="true">↘</span></a><a href="#about">About Vibhansh</a></div></div>
-<div class="instrument" data-rig><div class="instrument-head"><span>VEDA-8B / SYSTEM VIEW</span><span>EXPLODED SCHEMATIC</span></div><div class="rig-turn"><svg class="artifact" viewBox="0 0 700 550" role="img" aria-label="Conceptual exploded circuit-board illustration for Veda-8B, with three layers for model weights, file builds and local inference"><defs><radialGradient id="halo"><stop offset="0" stop-color="#45616b" stop-opacity=".29"/><stop offset="1" stop-color="#101619" stop-opacity="0"/></radialGradient><pattern id="microgrid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#8ca9af" stroke-opacity=".12" stroke-width=".8"/></pattern></defs><rect width="700" height="550" fill="url(#halo)"/><rect x="45" y="45" width="610" height="465" fill="url(#microgrid)" opacity=".6"/><ellipse cx="344" cy="405" rx="215" ry="100" fill="#080b0d" opacity=".55"/><g stroke="#7ca0a7" fill="none" opacity=".45"><path d="M345 94v360" stroke-dasharray="4 8"/><path d="M80 420h540M345 420L105 310M345 420l248-112" stroke-width=".7" stroke-dasharray="5 7"/></g><g class="plate plate-0"><polygon points="541.4,323.2 395.1,410.6 395.1,428.6 541.4,341.2" fill="#122a31" stroke="#0e1518"/><polygon points="395.1,410.6 148.6,316.8 148.6,334.8 395.1,428.6" fill="#1a3e45" stroke="#0e1518"/><polygon points="294.9,229.4 541.4,323.2 395.1,410.6 148.6,316.8" fill="#345a61" stroke="#b4c1c3" stroke-opacity=".28"/><polyline points="302,244.9 272.8,262.4 272.3,273.5 222.2,303.4 201.1,305.2 183.4,315.8" fill="none" stroke="#759baa" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/><polyline points="327.8,254.7 298.5,272.2 298,283.3 248,313.2 226.9,315 209.2,325.6" fill="none" stroke="#759baa" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/><polyline points="353.5,264.5 324.3,282 323.8,293.1 273.7,323 252.7,324.8 235,335.4" fill="none" stroke="#759baa" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/><polyline points="379.3,274.3 350,291.8 349.5,302.9 299.5,332.8 278.4,334.6 260.7,345.2" fill="none" stroke="#759baa" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/><polyline points="405.1,284.1 375.8,301.6 375.3,312.7 325.2,342.6 304.2,344.4 286.5,355" fill="none" stroke="#759baa" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/><polyline points="430.8,293.9 401.6,311.4 401.1,322.5 351,352.4 329.9,354.2 312.2,364.8" fill="none" stroke="#759baa" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/><polyline points="456.6,303.7 427.3,321.2 426.8,332.3 376.8,362.2 355.7,364 338,374.6" fill="none" stroke="#759baa" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/><polyline points="482.3,313.5 453.1,331 452.6,342.1 402.5,372 381.5,373.8 363.8,384.4" fill="none" stroke="#759baa" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/><polyline points="508.1,323.3 478.8,340.8 478.3,351.9 428.3,381.8 407.2,383.6 389.5,394.2" fill="none" stroke="#759baa" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/><polyline points="291.6,248.5 328.4,262.5 336,271.4 446.4,313.4 469.1,316 503.2,329" fill="none" stroke="#9ec5d0" stroke-width="0.45" stroke-linecap="round" stroke-linejoin="round"/><polyline points="276.2,257.7 313,271.7 320.6,280.6 431,322.6 453.7,325.2 487.8,338.2" fill="none" stroke="#9ec5d0" stroke-width="0.45" stroke-linecap="round" stroke-linejoin="round"/><polyline points="260.8,266.9 297.6,280.9 305.2,289.8 415.6,331.8 438.3,334.4 472.4,347.4" fill="none" stroke="#9ec5d0" stroke-width="0.45" stroke-linecap="round" stroke-linejoin="round"/><polyline points="245.4,276.1 282.2,290.1 289.8,299 400.2,341 422.9,343.6 457,356.6" fill="none" stroke="#9ec5d0" stroke-width="0.45" stroke-linecap="round" stroke-linejoin="round"/><polyline points="230,285.3 266.8,299.3 274.4,308.2 384.8,350.2 407.5,352.8 441.6,365.8" fill="none" stroke="#9ec5d0" stroke-width="0.45" stroke-linecap="round" stroke-linejoin="round"/><polyline points="214.6,294.5 251.4,308.5 259,317.4 369.4,359.4 392.1,362 426.2,375" fill="none" stroke="#9ec5d0" stroke-width="0.45" stroke-linecap="round" stroke-linejoin="round"/><polyline points="199.2,303.7 236,317.7 243.6,326.6 354,368.6 376.7,371.2 410.8,384.2" fill="none" stroke="#9ec5d0" stroke-width="0.45" stroke-linecap="round" stroke-linejoin="round"/><polyline points="183.8,312.9 220.6,326.9 228.2,335.8 338.6,377.8 361.3,380.4 395.4,393.4" fill="none" stroke="#9ec5d0" stroke-width="0.45" stroke-linecap="round" stroke-linejoin="round"/><circle cx="310.6" cy="244.7" r="1.9" fill="#ead1a1" opacity=".8"/><circle cx="184.3" cy="320.1" r="1.9" fill="#ead1a1" opacity=".8"/><circle cx="332.7" cy="253.1" r="1.9" fill="#ead1a1" opacity=".8"/><circle cx="206.4" cy="328.5" r="1.9" fill="#ead1a1" opacity=".8"/><circle cx="354.8" cy="261.5" r="1.9" fill="#ead1a1" opacity=".8"/><circle cx="228.5" cy="336.9" r="1.9" fill="#ead1a1" opacity=".8"/><circle cx="376.9" cy="269.9" r="1.9" fill="#ead1a1" opacity=".8"/><circle cx="250.6" cy="345.3" r="1.9" fill="#ead1a1" opacity=".8"/><circle cx="398.9" cy="278.3" r="1.9" fill="#ead1a1" opacity=".8"/><circle cx="272.7" cy="353.7" r="1.9" fill="#ead1a1" opacity=".8"/><circle cx="421" cy="286.7" r="1.9" fill="#ead1a1" opacity=".8"/><circle cx="294.7" cy="362.1" r="1.9" fill="#ead1a1" opacity=".8"/><circle cx="443.1" cy="295.1" r="1.9" fill="#ead1a1" opacity=".8"/><circle cx="316.8" cy="370.5" r="1.9" fill="#ead1a1" opacity=".8"/><circle cx="465.2" cy="303.5" r="1.9" fill="#ead1a1" opacity=".8"/><circle cx="338.9" cy="378.9" r="1.9" fill="#ead1a1" opacity=".8"/><circle cx="487.3" cy="311.9" r="1.9" fill="#ead1a1" opacity=".8"/><circle cx="361" cy="387.3" r="1.9" fill="#ead1a1" opacity=".8"/><ellipse cx="299.6" cy="240.5" rx="4" ry="2.4" fill="#10191d" stroke="#bc9b71" stroke-width="1"/><ellipse cx="516.7" cy="323.1" rx="4" ry="2.4" fill="#10191d" stroke="#bc9b71" stroke-width="1"/><ellipse cx="390.4" cy="398.5" rx="4" ry="2.4" fill="#10191d" stroke="#bc9b71" stroke-width="1"/><ellipse cx="173.3" cy="315.9" rx="4" ry="2.4" fill="#10191d" stroke="#bc9b71" stroke-width="1"/></g><g class="plate plate-1"><polygon points="541.4,258.2 395.1,345.6 395.1,363.6 541.4,276.2" fill="#3e2b1f" stroke="#0e1518"/><polygon points="395.1,345.6 148.6,251.8 148.6,269.8 395.1,363.6" fill="#56402e" stroke="#0e1518"/><polygon points="294.9,164.4 541.4,258.2 395.1,345.6 148.6,251.8" fill="#b78552" stroke="#b4c1c3" stroke-opacity=".28"/><polyline points="302,179.9 272.8,197.4 272.3,208.5 222.2,238.4 201.1,240.2 183.4,250.8" fill="none" stroke="#d6ac7a" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/><polyline points="327.8,189.7 298.5,207.2 298,218.3 248,248.2 226.9,250 209.2,260.6" fill="none" stroke="#d6ac7a" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/><polyline points="353.5,199.5 324.3,217 323.8,228.1 273.7,258 252.7,259.8 235,270.4" fill="none" stroke="#d6ac7a" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/><polyline points="379.3,209.3 350,226.8 349.5,237.9 299.5,267.8 278.4,269.6 260.7,280.2" fill="none" stroke="#d6ac7a" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/><polyline points="405.1,219.1 375.8,236.6 375.3,247.7 325.2,277.6 304.2,279.4 286.5,290" fill="none" stroke="#d6ac7a" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/><polyline points="430.8,228.9 401.6,246.4 401.1,257.5 351,287.4 329.9,289.2 312.2,299.8" fill="none" stroke="#d6ac7a" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/><polyline points="456.6,238.7 427.3,256.2 426.8,267.3 376.8,297.2 355.7,299 338,309.6" fill="none" stroke="#d6ac7a" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/><polyline points="482.3,248.5 453.1,266 452.6,277.1 402.5,307 381.5,308.8 363.8,319.4" fill="none" stroke="#d6ac7a" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/><polyline points="508.1,258.3 478.8,275.8 478.3,286.9 428.3,316.8 407.2,318.6 389.5,329.2" fill="none" stroke="#d6ac7a" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/><polyline points="291.6,183.5 328.4,197.5 336,206.4 446.4,248.4 469.1,251 503.2,264" fill="none" stroke="#f2c68a" stroke-width="0.45" stroke-linecap="round" stroke-linejoin="round"/><polyline points="276.2,192.7 313,206.7 320.6,215.6 431,257.6 453.7,260.2 487.8,273.2" fill="none" stroke="#f2c68a" stroke-width="0.45" stroke-linecap="round" stroke-linejoin="round"/><polyline points="260.8,201.9 297.6,215.9 305.2,224.8 415.6,266.8 438.3,269.4 472.4,282.4" fill="none" stroke="#f2c68a" stroke-width="0.45" stroke-linecap="round" stroke-linejoin="round"/><polyline points="245.4,211.1 282.2,225.1 289.8,234 400.2,276 422.9,278.6 457,291.6" fill="none" stroke="#f2c68a" stroke-width="0.45" stroke-linecap="round" stroke-linejoin="round"/><polyline points="230,220.3 266.8,234.3 274.4,243.2 384.8,285.2 407.5,287.8 441.6,300.8" fill="none" stroke="#f2c68a" stroke-width="0.45" stroke-linecap="round" stroke-linejoin="round"/><polyline points="214.6,229.5 251.4,243.5 259,252.4 369.4,294.4 392.1,297 426.2,310" fill="none" stroke="#f2c68a" stroke-width="0.45" stroke-linecap="round" stroke-linejoin="round"/><polyline points="199.2,238.7 236,252.7 243.6,261.6 354,303.6 376.7,306.2 410.8,319.2" fill="none" stroke="#f2c68a" stroke-width="0.45" stroke-linecap="round" stroke-linejoin="round"/><polyline points="183.8,247.9 220.6,261.9 228.2,270.8 338.6,312.8 361.3,315.4 395.4,328.4" fill="none" stroke="#f2c68a" stroke-width="0.45" stroke-linecap="round" stroke-linejoin="round"/><circle cx="310.6" cy="179.7" r="1.9" fill="#ead1a1" opacity=".8"/><circle cx="184.3" cy="255.1" r="1.9" fill="#ead1a1" opacity=".8"/><circle cx="332.7" cy="188.1" r="1.9" fill="#ead1a1" opacity=".8"/><circle cx="206.4" cy="263.5" r="1.9" fill="#ead1a1" opacity=".8"/><circle cx="354.8" cy="196.5" r="1.9" fill="#ead1a1" opacity=".8"/><circle cx="228.5" cy="271.9" r="1.9" fill="#ead1a1" opacity=".8"/><circle cx="376.9" cy="204.9" r="1.9" fill="#ead1a1" opacity=".8"/><circle cx="250.6" cy="280.3" r="1.9" fill="#ead1a1" opacity=".8"/><circle cx="398.9" cy="213.3" r="1.9" fill="#ead1a1" opacity=".8"/><circle cx="272.7" cy="288.7" r="1.9" fill="#ead1a1" opacity=".8"/><circle cx="421" cy="221.7" r="1.9" fill="#ead1a1" opacity=".8"/><circle cx="294.7" cy="297.1" r="1.9" fill="#ead1a1" opacity=".8"/><circle cx="443.1" cy="230.1" r="1.9" fill="#ead1a1" opacity=".8"/><circle cx="316.8" cy="305.5" r="1.9" fill="#ead1a1" opacity=".8"/><circle cx="465.2" cy="238.5" r="1.9" fill="#ead1a1" opacity=".8"/><circle cx="338.9" cy="313.9" r="1.9" fill="#ead1a1" opacity=".8"/><circle cx="487.3" cy="246.9" r="1.9" fill="#ead1a1" opacity=".8"/><circle cx="361" cy="322.3" r="1.9" fill="#ead1a1" opacity=".8"/><polygon points="441.3,252.8 370.1,295.4 370.1,299.4 441.3,256.8" fill="#171d20"/><polygon points="319.9,206.6 441.3,252.8 370.1,295.4 248.7,249.2" fill="#1f363d" stroke="#e2bd8a" stroke-width="1"/><polyline points="325.4,207.7 333.1,207.1" fill="none" stroke="#e7c28d" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="254.2,250.3 246.5,258.9" fill="none" stroke="#e7c28d" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="332.7,210.5 340.4,209.9" fill="none" stroke="#e7c28d" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="261.6,253.1 253.9,261.7" fill="none" stroke="#e7c28d" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="340.1,213.3 347.8,212.7" fill="none" stroke="#e7c28d" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="268.9,255.9 261.2,264.5" fill="none" stroke="#e7c28d" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="347.5,216.1 355.2,215.5" fill="none" stroke="#e7c28d" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="276.3,258.7 268.6,267.3" fill="none" stroke="#e7c28d" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="354.8,218.9 362.5,218.3" fill="none" stroke="#e7c28d" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="283.7,261.5 276,270.1" fill="none" stroke="#e7c28d" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="362.2,221.7 369.9,221.1" fill="none" stroke="#e7c28d" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="291,264.3 283.3,272.9" fill="none" stroke="#e7c28d" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="369.5,224.5 377.2,223.9" fill="none" stroke="#e7c28d" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="298.4,267.1 290.7,275.7" fill="none" stroke="#e7c28d" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="376.9,227.3 384.6,226.7" fill="none" stroke="#e7c28d" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="305.7,269.9 298,278.5" fill="none" stroke="#e7c28d" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="384.3,230.1 392,229.5" fill="none" stroke="#e7c28d" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="313.1,272.7 305.4,281.3" fill="none" stroke="#e7c28d" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="391.6,232.9 399.3,232.3" fill="none" stroke="#e7c28d" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="320.5,275.5 312.8,284.1" fill="none" stroke="#e7c28d" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="399,235.7 406.7,235.1" fill="none" stroke="#e7c28d" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="327.8,278.3 320.1,286.9" fill="none" stroke="#e7c28d" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="406.3,238.5 414,237.9" fill="none" stroke="#e7c28d" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="335.2,281.1 327.5,289.7" fill="none" stroke="#e7c28d" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="413.7,241.3 421.4,240.7" fill="none" stroke="#e7c28d" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="342.5,283.9 334.8,292.5" fill="none" stroke="#e7c28d" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="421.1,244.1 428.8,243.5" fill="none" stroke="#e7c28d" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="349.9,286.7 342.2,295.3" fill="none" stroke="#e7c28d" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="428.4,246.9 436.1,246.3" fill="none" stroke="#e7c28d" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="357.3,289.5 349.6,298.1" fill="none" stroke="#e7c28d" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="435.8,249.7 443.5,249.1" fill="none" stroke="#e7c28d" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="364.6,292.3 356.9,300.9" fill="none" stroke="#e7c28d" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="299.6" cy="175.5" rx="4" ry="2.4" fill="#10191d" stroke="#bc9b71" stroke-width="1"/><ellipse cx="516.7" cy="258.1" rx="4" ry="2.4" fill="#10191d" stroke="#bc9b71" stroke-width="1"/><ellipse cx="390.4" cy="333.5" rx="4" ry="2.4" fill="#10191d" stroke="#bc9b71" stroke-width="1"/><ellipse cx="173.3" cy="250.9" rx="4" ry="2.4" fill="#10191d" stroke="#bc9b71" stroke-width="1"/></g><g class="plate plate-2"><polygon points="541.4,180.2 395.1,267.6 395.1,285.6 541.4,198.2" fill="#1a3338" stroke="#0e1518"/><polygon points="395.1,267.6 148.6,173.8 148.6,191.8 395.1,285.6" fill="#23434b" stroke="#0e1518"/><polygon points="294.9,86.4 541.4,180.2 395.1,267.6 148.6,173.8" fill="#6b8e92" stroke="#b4c1c3" stroke-opacity=".28"/><polyline points="302,101.9 272.8,119.4 272.3,130.5 222.2,160.4 201.1,162.2 183.4,172.8" fill="none" stroke="#759baa" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/><polyline points="327.8,111.7 298.5,129.2 298,140.3 248,170.2 226.9,172 209.2,182.6" fill="none" stroke="#759baa" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/><polyline points="353.5,121.5 324.3,139 323.8,150.1 273.7,180 252.7,181.8 235,192.4" fill="none" stroke="#759baa" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/><polyline points="379.3,131.3 350,148.8 349.5,159.9 299.5,189.8 278.4,191.6 260.7,202.2" fill="none" stroke="#759baa" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/><polyline points="405.1,141.1 375.8,158.6 375.3,169.7 325.2,199.6 304.2,201.4 286.5,212" fill="none" stroke="#759baa" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/><polyline points="430.8,150.9 401.6,168.4 401.1,179.5 351,209.4 329.9,211.2 312.2,221.8" fill="none" stroke="#759baa" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/><polyline points="456.6,160.7 427.3,178.2 426.8,189.3 376.8,219.2 355.7,221 338,231.6" fill="none" stroke="#759baa" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/><polyline points="482.3,170.5 453.1,188 452.6,199.1 402.5,229 381.5,230.8 363.8,241.4" fill="none" stroke="#759baa" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/><polyline points="508.1,180.3 478.8,197.8 478.3,208.9 428.3,238.8 407.2,240.6 389.5,251.2" fill="none" stroke="#759baa" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/><polyline points="291.6,105.5 328.4,119.5 336,128.4 446.4,170.4 469.1,173 503.2,186" fill="none" stroke="#9ec5d0" stroke-width="0.45" stroke-linecap="round" stroke-linejoin="round"/><polyline points="276.2,114.7 313,128.7 320.6,137.6 431,179.6 453.7,182.2 487.8,195.2" fill="none" stroke="#9ec5d0" stroke-width="0.45" stroke-linecap="round" stroke-linejoin="round"/><polyline points="260.8,123.9 297.6,137.9 305.2,146.8 415.6,188.8 438.3,191.4 472.4,204.4" fill="none" stroke="#9ec5d0" stroke-width="0.45" stroke-linecap="round" stroke-linejoin="round"/><polyline points="245.4,133.1 282.2,147.1 289.8,156 400.2,198 422.9,200.6 457,213.6" fill="none" stroke="#9ec5d0" stroke-width="0.45" stroke-linecap="round" stroke-linejoin="round"/><polyline points="230,142.3 266.8,156.3 274.4,165.2 384.8,207.2 407.5,209.8 441.6,222.8" fill="none" stroke="#9ec5d0" stroke-width="0.45" stroke-linecap="round" stroke-linejoin="round"/><polyline points="214.6,151.5 251.4,165.5 259,174.4 369.4,216.4 392.1,219 426.2,232" fill="none" stroke="#9ec5d0" stroke-width="0.45" stroke-linecap="round" stroke-linejoin="round"/><polyline points="199.2,160.7 236,174.7 243.6,183.6 354,225.6 376.7,228.2 410.8,241.2" fill="none" stroke="#9ec5d0" stroke-width="0.45" stroke-linecap="round" stroke-linejoin="round"/><polyline points="183.8,169.9 220.6,183.9 228.2,192.8 338.6,234.8 361.3,237.4 395.4,250.4" fill="none" stroke="#9ec5d0" stroke-width="0.45" stroke-linecap="round" stroke-linejoin="round"/><circle cx="310.6" cy="101.7" r="1.9" fill="#ead1a1" opacity=".8"/><circle cx="184.3" cy="177.1" r="1.9" fill="#ead1a1" opacity=".8"/><circle cx="332.7" cy="110.1" r="1.9" fill="#ead1a1" opacity=".8"/><circle cx="206.4" cy="185.5" r="1.9" fill="#ead1a1" opacity=".8"/><circle cx="354.8" cy="118.5" r="1.9" fill="#ead1a1" opacity=".8"/><circle cx="228.5" cy="193.9" r="1.9" fill="#ead1a1" opacity=".8"/><circle cx="376.9" cy="126.9" r="1.9" fill="#ead1a1" opacity=".8"/><circle cx="250.6" cy="202.3" r="1.9" fill="#ead1a1" opacity=".8"/><circle cx="398.9" cy="135.3" r="1.9" fill="#ead1a1" opacity=".8"/><circle cx="272.7" cy="210.7" r="1.9" fill="#ead1a1" opacity=".8"/><circle cx="421" cy="143.7" r="1.9" fill="#ead1a1" opacity=".8"/><circle cx="294.7" cy="219.1" r="1.9" fill="#ead1a1" opacity=".8"/><circle cx="443.1" cy="152.1" r="1.9" fill="#ead1a1" opacity=".8"/><circle cx="316.8" cy="227.5" r="1.9" fill="#ead1a1" opacity=".8"/><circle cx="465.2" cy="160.5" r="1.9" fill="#ead1a1" opacity=".8"/><circle cx="338.9" cy="235.9" r="1.9" fill="#ead1a1" opacity=".8"/><circle cx="487.3" cy="168.9" r="1.9" fill="#ead1a1" opacity=".8"/><circle cx="361" cy="244.3" r="1.9" fill="#ead1a1" opacity=".8"/><polygon points="423.8,174.5 365.6,209.3 365.6,213.3 423.8,178.5" fill="#171d20"/><polygon points="324.4,136.7 423.8,174.5 365.6,209.3 266.2,171.5" fill="#ccb38a" stroke="#e9d4af" stroke-width="1"/><polyline points="329.9,137.8 337.6,137.2" fill="none" stroke="#e7c28d" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="271.7,172.6 264,181.2" fill="none" stroke="#e7c28d" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="337.3,140.6 345,140" fill="none" stroke="#e7c28d" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="279.1,175.4 271.4,184" fill="none" stroke="#e7c28d" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="344.7,143.4 352.4,142.8" fill="none" stroke="#e7c28d" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="286.5,178.2 278.8,186.8" fill="none" stroke="#e7c28d" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="352,146.2 359.7,145.6" fill="none" stroke="#e7c28d" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="293.8,181 286.1,189.6" fill="none" stroke="#e7c28d" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="359.4,149 367.1,148.4" fill="none" stroke="#e7c28d" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="301.2,183.8 293.5,192.4" fill="none" stroke="#e7c28d" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="366.7,151.8 374.4,151.2" fill="none" stroke="#e7c28d" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="308.5,186.6 300.8,195.2" fill="none" stroke="#e7c28d" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="374.1,154.6 381.8,154" fill="none" stroke="#e7c28d" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="315.9,189.4 308.2,198" fill="none" stroke="#e7c28d" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="381.5,157.4 389.2,156.8" fill="none" stroke="#e7c28d" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="323.3,192.2 315.6,200.8" fill="none" stroke="#e7c28d" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="388.8,160.2 396.5,159.6" fill="none" stroke="#e7c28d" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="330.6,195 322.9,203.6" fill="none" stroke="#e7c28d" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="396.2,163 403.9,162.4" fill="none" stroke="#e7c28d" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="338,197.8 330.3,206.4" fill="none" stroke="#e7c28d" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="403.5,165.8 411.2,165.2" fill="none" stroke="#e7c28d" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="345.3,200.6 337.6,209.2" fill="none" stroke="#e7c28d" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="410.9,168.6 418.6,168" fill="none" stroke="#e7c28d" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="352.7,203.4 345,212" fill="none" stroke="#e7c28d" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="418.3,171.4 426,170.8" fill="none" stroke="#e7c28d" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="360.1,206.2 352.4,214.8" fill="none" stroke="#e7c28d" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><polygon points="326.8,143.3 337.9,147.5 330.2,152.1 319.1,147.9" fill="#574b38" stroke="#e7ceaa" stroke-width=".8"/><polygon points="314.5,150.6 325.6,154.8 317.9,159.4 306.8,155.2" fill="#574b38" stroke="#e7ceaa" stroke-width=".8"/><polygon points="302.2,158 313.3,162.2 305.6,166.8 294.5,162.6" fill="#574b38" stroke="#e7ceaa" stroke-width=".8"/><polygon points="289.9,165.3 300.9,169.5 293.2,174.1 282.2,169.9" fill="#574b38" stroke="#e7ceaa" stroke-width=".8"/><polygon points="344.3,149.9 355.4,154.1 347.7,158.7 336.6,154.5" fill="#574b38" stroke="#e7ceaa" stroke-width=".8"/><polygon points="332,157.3 343.1,161.5 335.4,166.1 324.3,161.9" fill="#574b38" stroke="#e7ceaa" stroke-width=".8"/><polygon points="319.7,164.6 330.7,168.8 323,173.4 312,169.2" fill="#574b38" stroke="#e7ceaa" stroke-width=".8"/><polygon points="307.4,172 318.4,176.2 310.7,180.8 299.7,176.6" fill="#574b38" stroke="#e7ceaa" stroke-width=".8"/><polygon points="361.8,156.6 372.8,160.8 365.1,165.4 354.1,161.2" fill="#574b38" stroke="#e7ceaa" stroke-width=".8"/><polygon points="349.5,163.9 360.5,168.1 352.8,172.7 341.8,168.5" fill="#574b38" stroke="#e7ceaa" stroke-width=".8"/><polygon points="337.2,171.3 348.2,175.5 340.5,180.1 329.5,175.9" fill="#574b38" stroke="#e7ceaa" stroke-width=".8"/><polygon points="324.9,178.6 335.9,182.8 328.2,187.4 317.2,183.2" fill="#574b38" stroke="#e7ceaa" stroke-width=".8"/><polygon points="379.3,163.2 390.3,167.4 382.6,172 371.6,167.8" fill="#574b38" stroke="#e7ceaa" stroke-width=".8"/><polygon points="367,170.6 378,174.8 370.3,179.4 359.3,175.2" fill="#574b38" stroke="#e7ceaa" stroke-width=".8"/><polygon points="354.6,177.9 365.7,182.1 358,186.7 346.9,182.5" fill="#574b38" stroke="#e7ceaa" stroke-width=".8"/><polygon points="342.3,185.3 353.4,189.5 345.7,194.1 334.6,189.9" fill="#574b38" stroke="#e7ceaa" stroke-width=".8"/><polygon points="396.8,169.9 407.8,174.1 400.1,178.7 389.1,174.5" fill="#574b38" stroke="#e7ceaa" stroke-width=".8"/><polygon points="384.4,177.2 395.5,181.4 387.8,186 376.8,181.8" fill="#574b38" stroke="#e7ceaa" stroke-width=".8"/><polygon points="372.1,184.6 383.2,188.8 375.5,193.4 364.4,189.2" fill="#574b38" stroke="#e7ceaa" stroke-width=".8"/><polygon points="359.8,191.9 370.9,196.1 363.2,200.7 352.1,196.5" fill="#574b38" stroke="#e7ceaa" stroke-width=".8"/><ellipse cx="299.6" cy="97.5" rx="4" ry="2.4" fill="#10191d" stroke="#bc9b71" stroke-width="1"/><ellipse cx="516.7" cy="180.1" rx="4" ry="2.4" fill="#10191d" stroke="#bc9b71" stroke-width="1"/><ellipse cx="390.4" cy="255.5" rx="4" ry="2.4" fill="#10191d" stroke="#bc9b71" stroke-width="1"/><ellipse cx="173.3" cy="172.9" rx="4" ry="2.4" fill="#10191d" stroke="#bc9b71" stroke-width="1"/></g><g class="callout" aria-hidden="true" fill="none" stroke="#e5c59a" stroke-width=".8" opacity=".8"><path d="M493 132h65l30-25h78"/><path d="M500 238h60l30-20h76"/><path d="M482 342h66l42 35h76"/></g><g class="callout" font-family="ui-monospace,Consolas,monospace" font-size="10" letter-spacing="1.2" fill="#d6b78d"><text x="666" y="101" text-anchor="end">MODEL WEIGHTS</text><text x="666" y="212" text-anchor="end">GGUF BUILDS</text><text x="666" y="391" text-anchor="end">INFERENCE</text></g></svg></div><div class="instrument-controls"><button class="assembly" type="button" aria-pressed="false" data-assemble><span aria-hidden="true">◫</span> <span data-assembly-label>Assemble</span></button><span class="instrument-caption" aria-live="polite" data-rig-status>Weights · File builds · Local inference</span></div></div>
-<div class="opening-foot"><span>Vibhansh Bamnia · HNBGU</span><a href="#work">Scroll to animate <span aria-hidden="true">↓</span></a><span>Est. 2025 · India</span></div></section></div>
-<section id="work" class="cinema-work"><div class="work-intro"><p class="lab-tag">From research to everyday tools</p><h2>Two different problems.<br><span>One lab.</span></h2><p>Local language models and software for university life. Each project is connected to its own public source and documentation.</p></div>
-<article class="feature model-feature"><div class="feature-copy"><p class="lab-tag"><span class="tiny-led"></span> MODEL RESEARCH</p><h3>Veda-8B.</h3><p>A Llama 3–based fine-tuning experiment, shared in GGUF builds for local inference. Choose a download that suits your hardware.</p><div class="feature-actions"><a class="primary-link" href="/veda-8b/#builds">Choose a build ↗</a><a href="https://huggingface.co/vibhansh/Veda-8B-v1-Cognitive">Model card ↗</a><a href="/veda-8b/">Project notes</a></div></div><div class="feature-visual model-visual"><div class="visual-header"><span>GGUF / DOWNLOAD SIZE</span><span>01—04</span></div><svg class="quant-graphic" viewBox="0 0 490 300" role="img" aria-label="Four published GGUF file sizes. Q3_K_M 4.02 GB, IQ4_XS 4.48 GB, Q4_K_M 4.92 GB, Q8_0 8.54 GB."><g transform="translate(42 48)" font-family="ui-monospace,Consolas,monospace"><g fill="none" stroke="#647b7e" stroke-opacity=".3"><path d="M0 190H410M0 138H410M0 86H410M0 34H410" stroke-dasharray="4 6"/></g><g class="bars" fill="#b2a17d"><g class="quant-unit quant-1"><path d="M22 96.74l55-11 24 8-55 12Z" fill="#e0c394"/><path d="M22 96.74L46 105.74V190L22 181Z" fill="#78684e"/><path d="M46 105.74L101 93.74V178L46 190Z"/></g><g class="quant-unit quant-2"><path d="M112 87.1l55-11 24 8-55 12Z" fill="#e0c394"/><path d="M112 87.1L136 96.1V190L112 181Z" fill="#78684e"/><path d="M136 96.1L191 84.1V178L136 190Z"/></g><g class="quant-unit quant-3"><path d="M202 77.88l55-11 24 8-55 12Z" fill="#e0c394"/><path d="M202 77.88L226 86.88V190L202 181Z" fill="#78684e"/><path d="M226 86.88L281 74.88V178L226 190Z"/></g><g class="quant-unit quant-4"><path d="M292 2l55-11 24 8-55 12Z" fill="#e0c394"/><path d="M292 2L316 11V190L292 181Z" fill="#78684e"/><path d="M316 11L371 -1V178L316 190Z"/></g></g><g fill="#d9d8cc" font-size="12" text-anchor="middle"><text x="60" y="212">Q3</text><text x="60" y="229">4.02 GB</text><text x="148" y="212">IQ4</text><text x="148" y="229">4.48 GB</text><text x="238" y="212">Q4</text><text x="238" y="229">4.92 GB</text><text x="328" y="212">Q8</text><text x="328" y="229">8.54 GB</text></g></g></svg><p>Actual published file sizes. Smaller files trade some precision for lower storage and memory needs.</p></div></article>
-<article class="feature campus-feature"><div class="feature-visual campus-visual"><div class="visual-header"><span>CAMPUSONE / FEATURE SCHEMATIC</span><span>ANDROID</span></div><div class="device-scene" aria-label="Conceptual CampusOne Android interface showing an example attendance planner or notice list"><div class="device-shell"><div class="device-camera"></div><div class="device-screen"><span class="screen-brand">CampusOne<span>HNBGU</span></span><div data-device-view="attendance" class="phone-view"><span class="phone-kicker">Attendance planner</span><strong class="phone-reading">75<span>%</span></strong><div class="phone-track"><div></div></div><p>Example: 15 of 20 classes</p><a href="/campusone/#planner">Try the calculator ↗</a></div><div data-device-view="notice" class="phone-view" hidden><span class="phone-kicker">Notice board</span><p class="sample-notice">University notices</p><p class="sample-notice">Timetable updates</p><p class="sample-notice">Exam information</p><a href="/campusone/">Explore CampusOne ↗</a></div></div></div><div class="device-outline" aria-hidden="true"></div><div class="device-layers" aria-hidden="true"><span class="device-layer layer-notices">Notices</span><span class="device-layer layer-classes">Classes</span><span class="device-layer layer-attendance">Attendance</span></div></div><div class="visual-controls" role="group" aria-label="Choose CampusOne feature"><button type="button" data-device-toggle="attendance" aria-pressed="true">Attendance</button><button type="button" data-device-toggle="notice" aria-pressed="false">Notices</button></div></div>
-<div class="feature-copy"><p class="lab-tag"><span class="tiny-led"></span> ANDROID SOFTWARE</p><h3>CampusOne.</h3><p>A Veda Lab project for HNB Garhwal University. Timetables, attendance and official notices in one Android app, with saved information available offline.</p><div class="feature-actions"><a class="primary-link" href="https://campusonehnbgu.pages.dev/">Visit CampusOne ↗</a><a href="https://github.com/vibhansh0406/HNBGU_app">Source repository ↗</a><a href="https://github.com/vibhansh0406/HNBGU_app/releases/latest">Android releases</a><a href="/campusone/#planner">Attendance planner</a></div></div></article></section>
-<section id="about" class="about-cinema personal-about" aria-labelledby="about-title">
-<div class="person-intro"><p class="lab-tag">The person behind Veda Lab</p><h2 id="about-title">Vibhansh<br>Bamnia<span class="person-dot">.</span></h2><p class="person-subtitle">B.Sc. Life Sciences student · HNBGU<br>Co-founder, Veda Lab · 2025–present</p><p>I study life and Earth sciences while building and testing AI-assisted software. I use the technical projects as a way to explore research questions and solve practical problems from university life.</p><div class="feature-actions"><a class="primary-link" href="/about/">Academic profile ↗</a><a href="https://www.linkedin.com/in/vibhansh-x/">LinkedIn ↗</a><a href="https://orcid.org/0009-0004-3986-9755">ORCID ↗</a></div></div>
-<div class="academic-visual"><div class="visual-header"><span>ACADEMIC RECORD</span><span>HNBGU</span></div><div class="academic-record"><p>B.Sc. Life Sciences</p><div class="academic-interests"><div class="academic-item"><span class="subject-symbol symbol-z" aria-hidden="true">Z</span><div><strong>Zoology</strong><span>Major</span></div></div><div class="academic-item"><span class="subject-symbol symbol-g" aria-hidden="true">G</span><div><strong>Geology</strong><span>Minor</span></div></div><div class="academic-item"><span class="subject-symbol symbol-m" aria-hidden="true">M</span><div><strong>Microbiology</strong><span>Multidisciplinary course (MDC)</span></div></div></div><div class="academic-research"><h3>Research interests</h3><p>Earth sciences · scientific computing · efficient language models · GUI grounding</p></div></div></div>
-<div class="contribution"><h3>How I work</h3><p>My contribution combines research direction, product ownership, AI-assisted implementation and testing. Veda-8B explores local inference, and CampusOne addresses the everyday information needs of HNBGU students.</p><div class="feature-actions"><a href="https://huggingface.co/spaces/vibhansh/research-portfolio">Research portfolio ↗</a><a href="https://huggingface.co/collections/vibhansh/veda-lab-selected-projects">Project collection ↗</a></div></div>
-</section></main><footer id="contact"><div class="contacts"><div class="address"><h2>Contact</h2><a class="textlink mail-address" href="mailto:vvibhansh@gmail.com">vvibhansh@gmail.com</a>
- <div class="copy"><button type="button" hidden id="copy-email">Copy email</button><span role="status" id="confirmation"></span></div></div>
- <div class="social"><a href="https://www.linkedin.com/in/vibhansh-x/" rel="me noopener"><span>LinkedIn</span><span>vibhansh-x</span></a><a href="https://github.com/vibhansh0406" rel="me noopener"><span>GitHub</span><span>vibhansh0406</span></a><a href="https://huggingface.co/vibhansh" rel="me noopener"><span>Hugging Face</span><span>vibhansh</span></a><a href="https://x.com/vibhansh_x" rel="me noopener"><span>X</span><span>@vibhansh_x</span></a><a href="https://www.instagram.com/vibhansh.x/" rel="me noopener"><span>Instagram</span><span>@vibhansh.x</span></a></div></div>
- <details class="ga4-preferences" id="ga4-preferences"><summary>Analytics preferences</summary><p>Optional Google Analytics measures visits to these public project pages. It is off until you allow it, uses a first-party analytics cookie and stores your choice on this device. We send a clean page location without query parameters; advertising and enhanced event measurement are disabled. The existing Cloudflare Web Analytics is separate. <a href="https://policies.google.com/technologies/partner-sites" rel="noopener noreferrer">Google's data policy ↗</a></p><div class="ga4-actions"><button type="button" data-ga4-allow>Allow Google Analytics</button><button type="button" data-ga4-deny>Do not allow</button></div><p class="ga4-status" aria-live="polite" data-ga4-status>Google Analytics disabled until you allow it.</p></details>
-<div class="end"><span>© Veda Lab</span><a class="textlink " href="#top">Back to top</a></div></footer>
- <script defer src="/copy.js"></script>
-<script defer src="/ga4-consent.js"></script>
-</body></html>
+    <section class="wrap profile" id="about" aria-labelledby="about-title">
+      <p class="label">About</p>
+      <div>
+        <h2 id="about-title">Vibhansh Bamnia</h2>
+        <p>I co-founded Veda Lab in 2025. I study Life Sciences at HNBGU, where I’m working towards my B.Sc. My interests include Earth sciences, scientific computing and efficient language models.</p>
+        <p>At Veda Lab, I choose research questions, guide product decisions and test the software I build with AI assistance.</p>
+        <div class="actions">
+          <a class="button" href="/about/">Academic profile<span class="arrow" aria-hidden="true"></span></a>
+          <a class="text-link" href="https://orcid.org/0009-0004-3986-9755" rel="me">ORCID</a>
+        </div>
+      </div>
+      <div class="record">
+        <h3>B.Sc. Life Sciences</h3>
+        <dl class="facts">
+          <div><dt>Major</dt><dd>Zoology</dd></div>
+          <div><dt>Minor</dt><dd>Geology</dd></div>
+          <div><dt>MDC</dt><dd>Microbiology</dd></div>
+        </dl>
+        <ul class="resources">
+          <li><a href="https://huggingface.co/spaces/vibhansh/research-portfolio">Research portfolio<span class="arrow" aria-hidden="true"></span></a></li>
+          <li><a href="https://huggingface.co/collections/vibhansh/veda-lab-selected-projects">Project collection<span class="arrow" aria-hidden="true"></span></a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+  <footer id="contact" class="inverse">
+    <div class="wrap">
+      <div class="contact-row">
+        <div>
+          <h2 class="label">Contact</h2>
+          <a class="mail-address" href="mailto:vvibhansh@gmail.com">vvibhansh@gmail.com</a>
+          <div class="copy-row">
+            <button id="copy-email" type="button" hidden>Copy email</button>
+            <span role="status" id="confirmation"></span>
+          </div>
+        </div>
+        <ul class="social">
+          <li><a href="https://www.linkedin.com/in/vibhansh-x/" rel="me">LinkedIn<span class="arrow" aria-hidden="true"></span></a></li>
+          <li><a href="https://github.com/vibhansh0406" rel="me">GitHub<span class="arrow" aria-hidden="true"></span></a></li>
+          <li><a href="https://huggingface.co/vibhansh" rel="me">Hugging Face<span class="arrow" aria-hidden="true"></span></a></li>
+          <li><a href="https://x.com/vibhansh_x" rel="me">X<span class="arrow" aria-hidden="true"></span></a></li>
+          <li><a href="https://www.instagram.com/vibhansh.x/" rel="me">Instagram<span class="arrow" aria-hidden="true"></span></a></li>
+        </ul>
+      </div>
+      <details id="ga4-preferences">
+        <summary>Analytics preferences</summary>
+        <p>Google Analytics is optional and off by default. If you allow it, we count visits to public pages using a first-party cookie. We exclude query parameters and referrers and disable advertising and enhanced measurement. Your choice is saved on this device. Cloudflare Web Analytics runs separately. <a href="https://policies.google.com/technologies/partner-sites" rel="noreferrer">Google’s data policy</a></p>
+        <div class="actions">
+          <button data-ga4-allow type="button">Allow Google Analytics</button>
+          <button data-ga4-deny type="button">Do not allow</button>
+        </div>
+        <p data-ga4-status role="status">Google Analytics disabled until you allow it.</p>
+      </details>
+      <div class="end"><span>© Veda Lab</span><a href="#top">Back to top<span class="arrow up" aria-hidden="true"></span></a></div>
+    </div>
+  </footer>
+</body>
+</html>

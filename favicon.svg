@@ -1,11 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-  <defs>
-    <linearGradient id="orangeDot" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#eb5521"/>
-      <stop offset="100%" stop-color="#d54c16"/>
-    </linearGradient>
-  </defs>
-  <rect width="128" height="128" fill="#1c1d19"/>
-  <text x="64" y="72" dominant-baseline="central" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="600" font-size="28" fill="#f7f6f0" letter-spacing="1">veda lab</text>
-  <circle cx="64" cy="98" r="6" fill="url(#orangeDot)"/>
+  <title>Veda Lab</title>
+  <rect width="128" height="128" fill="#0b2636"/>
+  <path d="M26 19h20l18 52 18-52h20L76 87H52Z" fill="#f6f1e6"/>
+  <circle cx="64" cy="104" r="10" fill="#f45a29"/>
 </svg>
