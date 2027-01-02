@@ -91,8 +91,10 @@ function enableBuilds(section) {
     } catch {
       if (current !== revision) return;
       const selection = getSelection();
-      selection.selectAllChildren(command);
-      status.textContent = 'Command selected. Use Copy on your device.';
+      selection?.selectAllChildren(command);
+      status.textContent = selection?.toString() === command.textContent
+        ? 'Command selected. Use Copy on your device.'
+        : 'Select the command and copy it.';
     }
     timer = setTimeout(clearCopy, 3000);
   });

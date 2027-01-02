@@ -3,27 +3,32 @@ const button = document.querySelector('#copy-email');
 const email = document.querySelector('.mail-address');
 if (button && email) {
   button.hidden = false;
+  const output = document.querySelector('#confirmation');
+  let revision = 0;
   let timer = 0;
+
+  function reset() {
+    output.textContent = '';
+    button.textContent = 'Copy email';
+  }
+
   button.addEventListener('click', async () => {
-    const output = document.querySelector('#confirmation');
+    const current = ++revision;
     clearTimeout(timer);
+    reset();
     try {
       await navigator.clipboard.writeText(email.textContent.trim());
+      if (current !== revision) return;
       output.textContent = 'Email copied ✓';
       button.textContent = 'Copied';
-      button.classList.add('is-copied');
     } catch {
+      if (current !== revision) return;
       const selection = window.getSelection();
-      const range = document.createRange();
-      range.selectNodeContents(email);
-      selection.removeAllRanges();
-      selection.addRange(range);
-      output.textContent = 'Email selected. Press Copy.';
+      selection?.selectAllChildren(email);
+      output.textContent = selection?.toString() === email.textContent.trim()
+        ? 'Email selected. Press Copy.'
+        : 'Select the email address and copy it.';
     }
-    timer = window.setTimeout(() => {
-      output.textContent = '';
-      button.textContent = 'Copy email';
-      button.classList.remove('is-copied');
-    }, 2800);
+    timer = window.setTimeout(reset, 2800);
   });
 }

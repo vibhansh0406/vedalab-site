@@ -107,6 +107,54 @@ def check_restrictions(browser, base):
     page.close()
 
 
+def check_manual_copy(browser, base):
+    """A browser with neither permission nor a Selection still gives instructions."""
+    page = browser.new_page(viewport={"width": 320, "height": 640})
+    errors = []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.add_init_script("""
+        Object.defineProperty(navigator, 'clipboard', {value: undefined});
+        window.getSelection = () => null;
+    """)
+    page.goto(base + "/veda-8b/")
+    for button, status, subject in [("#copy-email", "#confirmation", "email"),
+                                    ("#copy-command", "#copied", "command")]:
+        page.locator(button).click()
+        message = page.locator(status).inner_text().lower()
+        assert subject in message and "copy" in message and "selected" not in message, (button, message, errors)
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    assert not errors, errors
+    page.close()
+
+
+def check_email_order(browser, base):
+    """Late permission responses must not override the newest feedback or selection."""
+    page = browser.new_page()
+    page.add_init_script("""Object.defineProperty(navigator, 'clipboard', {
+        value: {writeText: () => new Promise((resolve, reject) => {
+            window.requests.push({resolve, reject});
+        })}
+    }); window.requests = [];""")
+    page.goto(base + "/#contact")
+    button = page.locator("#copy-email")
+    output = page.locator("#confirmation")
+    button.click()
+    button.click()
+    page.evaluate("window.requests[1].resolve()")
+    assert "copied" in output.inner_text().lower()
+    page.evaluate("window.requests[0].reject(new DOMException('Denied'))")
+    assert "copied" in output.inner_text().lower(), output.inner_text()
+    assert not page.evaluate("getSelection().toString()")
+    button.click()
+    button.click()
+    page.evaluate("window.requests[3].reject(new DOMException('Denied'))")
+    page.evaluate("window.requests[2].resolve()")
+    assert "selected" in output.inner_text().lower(), output.inner_text()
+    assert "copied" not in button.inner_text().lower()
+    assert page.evaluate("getSelection().toString()") == "vvibhansh@gmail.com"
+    page.close()
+
+
 def check_planner(page, base):
     page.goto(base + "/campusone/")
     page.locator('a[href="#planner"]').click()
@@ -175,6 +223,8 @@ def main():
             print(f"PASS {width}: profile, 404, builds, clipboard and class counts.")
             page.close()
         check_restrictions(browser, base)
+        check_manual_copy(browser, base)
+        check_email_order(browser, base)
         check_static(browser, base)
         browser.close()
     print("Page checks passed, including blocked storage and no JavaScript.")

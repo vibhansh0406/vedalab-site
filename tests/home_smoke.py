@@ -13,6 +13,19 @@ LAYERS = """() => [...document.querySelectorAll('[data-horizon] img')]
     .map(el => new DOMMatrixReadOnly(getComputedStyle(el).transform).m42)"""
 
 
+def check_summit(page):
+    # The summit is at (1727, 351) in the 2400 × 1200 relief. A valid image
+    # can still be cropped off the screen by a narrow or short layout.
+    peaks = page.locator(".peaks")
+    assert peaks.is_visible() and peaks.evaluate("""image => {
+        const r = image.getBoundingClientRect();
+        const x = r.left + .72 * r.width, y = r.top + .293 * r.height;
+        const sun = document.querySelector('.sun').getBoundingClientRect();
+        return 0 < x && x < innerWidth && 0 < y && y < innerHeight &&
+            sun.left < x && x < sun.right && sun.top < y && y < sun.bottom;
+    }"""), ("Summit outside the rising sun", page.viewport_size, peaks.bounding_box())
+
+
 def inspect_home(browser, base, width, height):
     page = browser.new_page(viewport={"width": width, "height": height},
                             is_mobile=width < 500, has_touch=width < 500,
@@ -43,6 +56,7 @@ def inspect_home(browser, base, width, height):
     sun = page.locator(".sun").bounding_box()
     assert sun["width"] >= .14 * min(width, height), (width, "Missing solar disc", sun)
     assert abs(sun["width"] - sun["height"]) < 1 and 0 <= sun["x"] < width - sun["width"]
+    check_summit(page)
     forest = page.locator(".forest").bounding_box()
     assert forest["x"] <= 1 and forest["x"] + forest["width"] >= width - 1, forest
     assert page.locator(".sun").evaluate("""sun => {
