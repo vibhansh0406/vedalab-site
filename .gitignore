@@ -1,3 +1,8 @@
 .DS_Store
 Thumbs.db
 *.log
+/_dist/
+/_visual-check/
+/.superpowers/
+/.venv/
+__pycache__/

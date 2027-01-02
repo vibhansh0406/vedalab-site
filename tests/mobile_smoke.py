@@ -1,82 +1,104 @@
+"""Check the staged site in Chrome across phone, tablet and desktop viewports."""
 from pathlib import Path
-import functools, http.server, threading
+
 from playwright.sync_api import sync_playwright
 
-server = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(http.server.SimpleHTTPRequestHandler, directory='_dist'))
-threading.Thread(target=server.serve_forever, daemon=True).start()
-base = f'http://127.0.0.1:{server.server_port}'
-Path('_visual-check').mkdir(exist_ok=True)
-with sync_playwright() as p:
-    browser=p.chromium.launch(channel='chrome',args=['--no-sandbox'])
-    for label,w,h in [('mobile-360',360,800),('mobile-390',390,844),('desktop',1440,900)]:
-        page=browser.new_page(viewport={'width':w,'height':h}, device_scale_factor=1, is_mobile=label.startswith('mobile'), has_touch=label.startswith('mobile'))
-        errors=[]
-        page.on('pageerror',lambda e: errors.append(str(e)))
-        for path in ['/','/veda-8b/','/campusone/','/about/']:
-            page.goto(base+path,wait_until='load')
-            page.locator('h1').wait_for()
-            assert page.locator('h1').count()==1
-            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (label,path)
-            assert page.locator('a[href="https://www.linkedin.com/in/vibhansh-x/"]').count()>=1
-            assert page.locator('.mast .status-dot').count()==1
-            assert page.locator('canvas').count()==0
-            assert page.locator('script[src$="workbench.mjs"],script[src$="studio.mjs"]').count()==0
-            if path=='/veda-8b/':
-                page.locator('button.option').filter(has_text='Q3_K_M').click()
-                assert 'Q3_K_M' in page.locator('#command').inner_text()
-            if path=='/campusone/':
-                page.locator('#attended').fill('15')
-                page.locator('#total').fill('20')
-                assert '75% attendance' in page.locator('#insight').inner_text()
-                page.locator('#clear').click()
-                assert 'Enter your attendance' in page.locator('#insight').inner_text()
-            if path=='/':
-                assert page.locator('a[href="https://campusonehnbgu.pages.dev/"]').count()==1
-                assert page.locator('.artifact .plate').count()==3
-                assert page.locator('#about-title').inner_text().startswith('Vibhansh')
-                assert 'Zoology' in page.locator('.academic-record').inner_text()
-                assert 'Geology' in page.locator('.academic-record').inner_text()
-                assert 'Microbiology' in page.locator('.academic-record').inner_text()
-                page.screenshot(path=f'_visual-check/{label}.png',full_page=True,animations='disabled')
-                samples=[]
-                for stage,progress in [('initial',0),('assemble',.25),('explode',.72)]:
-                    page.evaluate("""p=>{const t=document.querySelector('.opening-track'); window.scrollTo({top:t.offsetTop+(t.offsetHeight-innerHeight)*p,behavior:'instant'})}""",progress)
-                    page.wait_for_timeout(120)
-                    samples.append(page.locator('.plate-2').evaluate("el=>getComputedStyle(el).translate"))
-                    page.screenshot(path=f'_visual-check/{label}-scroll-{stage}.png')
-                print(f'Scroll layer transforms {label}: {samples}')
-                assert len(set(samples))==3, samples
-                values=[float(s.split()[-1].replace('px','')) for s in samples]
-                assert max(values)-min(values)>65, values
-                for selector,animated,tag in [('.model-visual','.quant-4','model'),('.campus-visual','.device-shell','campus')]:
-                    transforms=[]
-                    for stage,position in [('enter',.85),('center',.18)]:
-                        page.locator(selector).evaluate("""(el,p)=>{window.scrollTo({top:el.getBoundingClientRect().top+scrollY-innerHeight*p,behavior:'instant'})}""",position)
-                        page.wait_for_timeout(120)
-                        transforms.append(page.locator(animated).evaluate("el=>getComputedStyle(el).transform"))
-                        page.screenshot(path=f'_visual-check/{label}-{tag}-{stage}.png')
-                    assert transforms[0]!=transforms[1], (selector,transforms)
-                page.evaluate("window.scrollTo({top:0,behavior:'instant'})")
-                page.locator('[data-assemble]').click()
-                assert page.locator('[data-assemble]').get_attribute('aria-pressed')=='true'
-                assert page.locator('[data-rig-status]').inner_text()=='Assembled conceptual view'
-                page.locator('[data-assemble]').click()
-                assert page.locator('[data-assemble]').get_attribute('aria-pressed')=='false'
-                page.locator('[data-device-toggle="notice"]').click()
-                assert page.locator('[data-device-view="notice"]').is_visible()
-                assert not page.locator('[data-device-view="attendance"]').is_visible()
-                page.locator('[data-device-toggle="attendance"]').click()
-                assert page.locator('[data-device-view="attendance"]').is_visible()
-                page.locator('#work').scroll_into_view_if_needed()
-                assert page.evaluate('window.scrollY > 0')
-                assert page.locator('.model-visual').evaluate("el => getComputedStyle(el).animationName") != 'none'
-                page.emulate_media(reduced_motion='reduce')
-                assert page.locator('.model-visual').evaluate("el => getComputedStyle(el).animationName") == 'none'
-                page.emulate_media(reduced_motion='no-preference')
-                page.locator('.instrument').scroll_into_view_if_needed()
-                page.screenshot(path=f'_visual-check/{label}-instrument.png',animations='disabled')
-            print(f'PASS {label} {path}: no horizontal overflow, core links and tools available.')
-        assert not errors, errors
-        page.close()
-    browser.close()
-server.shutdown()
+from site_server import serve
+
+SHOTS = Path("_visual-check")
+SIZES = [(320, 640), (360, 800), (390, 844), (640, 400), (768, 1024),
+         (1440, 900), (1920, 1080), (2560, 1440)]
+ROUTES = ("/", "/veda-8b/", "/campusone/", "/about/", "/missing/example/")
+MODEL = "https://huggingface.co/vibhansh/Veda-8B-v1-Cognitive"
+APP = "https://github.com/vibhansh0406/HNBGU_app"
+PROFILES = {
+    "https://www.linkedin.com/in/vibhansh-x/", "https://github.com/vibhansh0406",
+    "https://huggingface.co/vibhansh", "https://x.com/vibhansh_x",
+    "https://www.instagram.com/vibhansh.x/", "mailto:vvibhansh@gmail.com",
+}
+ACADEMIC = {
+    "https://orcid.org/0009-0004-3986-9755",
+    "https://huggingface.co/spaces/vibhansh/research-portfolio",
+    "https://huggingface.co/collections/vibhansh/veda-lab-selected-projects",
+}
+ANDROID = {APP, APP + "/releases/latest", "https://campusonehnbgu.pages.dev/"}
+LINKS = {
+    "/": ACADEMIC | ANDROID | {MODEL, "/veda-8b/#builds", "/campusone/#planner", "/about/"},
+    "/veda-8b/": {MODEL, MODEL + "/tree/main", "#builds", "/campusone/"},
+    "/campusone/": ANDROID | {"#planner", "/veda-8b/"},
+    "/about/": ACADEMIC | {"/veda-8b/", "/campusone/"},
+    "/missing/example/": {"/", "/veda-8b/", "/campusone/"},
+}
+
+
+def interact(page, route):
+    if route == "/":
+        assert page.locator("[data-horizon] img").count() == 3
+        assert page.locator(".mast .status-dot").is_visible()
+        assert page.locator(".sun").is_visible()
+        assert page.locator("#about-title").inner_text().startswith("Vibhansh")
+        for subject in ("Zoology", "Geology", "Microbiology"):
+            assert subject in page.locator("#about").inner_text()
+        page.locator('[href="/#work"]').click()
+        assert page.evaluate("window.scrollY > 0")
+        page.locator("[data-assemble]").click()
+        assert page.locator("[data-assemble]").get_attribute("aria-pressed") == "true"
+        page.locator('[data-device-toggle="notice"]').click()
+        assert page.locator('[data-device-view="notice"]').is_visible()
+        assert page.locator('[data-device-view="attendance"]').is_hidden()
+    elif route == "/veda-8b/":
+        page.locator('button[data-id="Q3_K_M"]').click()
+        assert page.locator("#command").inner_text().endswith("Veda-8B-v1-Cognitive:Q3_K_M")
+        assert page.locator(".file").get_attribute("href") == MODEL + "/blob/main/Veda-8B-v1-Q3_K_M.gguf"
+    elif route == "/campusone/":
+        page.locator("#attended").fill("15")
+        page.locator("#total").fill("20")
+        assert "75% attendance" in page.locator("#insight").inner_text()
+        page.locator("#clear").click()
+        assert "Enter your attendance" in page.locator("#insight").inner_text()
+
+
+def check_width(browser, base, width, height):
+    mobile = width <= 640
+    page = browser.new_page(viewport={"width": width, "height": height}, is_mobile=mobile,
+                            has_touch=mobile, reduced_motion="reduce")
+    errors = []
+    page.on("pageerror", lambda err: errors.append(str(err)))
+    page.on("requestfailed", lambda req: errors.append((req.url, req.failure)))
+    page.on("response", lambda r: errors.append((r.url, r.status)) if
+            r.status >= 400 and r.url != base + "/missing/example/" else None)
+    for route in ROUTES:
+        response = page.goto(base + route, wait_until="load")
+        assert response.status == (404 if route == "/missing/example/" else 200), route
+        page.evaluate("document.fonts.ready")
+        assert page.evaluate("document.fonts.check('1rem Geist')")
+        assert page.locator("h1").count() == 1 and page.locator("h1").is_visible()
+        assert page.evaluate("""[...document.images].every(img =>
+            img.complete && img.naturalWidth && img.naturalHeight)"""), (route, errors)
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (width, route)
+        assert page.locator("canvas").count() == 0
+        links = set(page.locator("a:visible").evaluate_all("all => all.map(a => a.getAttribute('href'))"))
+        missing = (PROFILES | LINKS[route]) - links
+        assert not missing, (route, missing)
+        name = route.strip("/").split("/")[0] or "home"
+        page.screenshot(path=SHOTS / f"{name}-{width}x{height}.jpg", quality=86, full_page=True)
+        interact(page, route)
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (width, route)
+        assert not page.evaluate("document.getAnimations().some(a => a.playState === 'running')")
+        assert not errors, (width, route, errors)
+    page.close()
+    print(f"PASS {width}×{height}: five pages, links, assets, reflow and tools with reduced motion.")
+
+
+def main():
+    SHOTS.mkdir(exist_ok=True)
+    with serve("_dist") as base, sync_playwright() as pw:
+        browser = pw.chromium.launch(channel="chrome")
+        for width, height in SIZES:
+            check_width(browser, base, width, height)
+        browser.close()
+    print(f"Responsive checks passed for {len(SIZES) * len(ROUTES)} screens.")
+
+
+if __name__ == "__main__":
+    main()

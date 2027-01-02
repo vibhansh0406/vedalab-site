@@ -1,0 +1,3 @@
+# Serve the exact verification blobs on every OS, regardless of core.autocrlf.
+/BingSiteAuth.xml -text
+/googlef74d89dabeb86ace.html -text

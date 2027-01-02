@@ -25,17 +25,7 @@ jobs:
           persist-credentials: false
 
       - name: Stage public site files
-        shell: bash
-        run: |
-          set -euo pipefail
-          rm -rf _dist
-          mkdir -p _dist
-          cp -a index.html 404.html BingSiteAuth.xml googlef74d89dabeb86ace.html \
-            _headers apple-touch-icon.png icon-192.png icon-512.png \
-            copy.js ga4-consent.js device.mjs editorial.css cinema.css cinema.mjs experiments.mjs \
-            favicon.ico favicon.svg renderer.mjs robots.txt site.webmanifest \
-            sitemap.xml studio.css studio.mjs workbench.css workbench.mjs \
-            .well-known about assets campusone studio veda-8b _dist/
+        run: python tools/stage.py
 
       - name: Pre-deploy security & integrity gate
         shell: bash
@@ -43,19 +33,21 @@ jobs:
           set -euo pipefail
           echo "f15d05ff6742aa1608fd12f658bc46087c077208a532c7239d8d1c84f4c6863f  _dist/googlef74d89dabeb86ace.html" | sha256sum -c -
           echo "fe30f5793cd8828d478466afe5a29607cc8036bba7becfce30744eb973e45fbc  _dist/BingSiteAuth.xml" | sha256sum -c -
-          if find _dist \( -name '.git*' -o -name '.env*' -o -name '*.pem' -o -name '*.key' -o -name '*.map' -o -name 'README.md' \) | grep -q .; then
+          if find _dist \( -name '.git*' -o -name '.env*' -o -name '*.pem' -o -name '*.key' -o -name '*.map' -o -name 'README.md' \) -print -quit | grep -q .; then
             echo "ERROR: Forbidden file staged in _dist" >&2
             exit 1
           fi
-          if grep -rnE "(innerHTML|outerHTML|insertAdjacentHTML|document\.write|eval\(|new Function|style=\"|'unsafe-inline')" \
-            _dist/index.html _dist/404.html _dist/about/index.html _dist/veda-8b/index.html _dist/campusone/index.html \
-            _dist/copy.js _dist/ga4-consent.js _dist/cinema.mjs _dist/device.mjs _dist/experiments.mjs _dist/renderer.mjs _dist/studio.mjs _dist/workbench.mjs _dist/_headers; then
+          if grep -rnE --include='*.html' --include='*.js' --include='*.mjs' --include='_headers' \
+            "(innerHTML|outerHTML|insertAdjacentHTML|document\.write|eval\(|new Function|style=\"|'unsafe-inline')" _dist; then
             echo "ERROR: Unsafe sink, inline style, or 'unsafe-inline' found in _dist" >&2
             exit 1
+          else
+            test "$?" -eq 1
           fi
           for h in "Strict-Transport-Security:" "Content-Security-Policy:" "Cross-Origin-Embedder-Policy: require-corp" "Cross-Origin-Opener-Policy: same-origin" "X-Content-Type-Options: nosniff"; do
             grep -q "$h" _dist/_headers || { echo "ERROR: Missing header $h" >&2; exit 1; }
           done
+          python tests/integrity.py
           echo "Security & integrity gate passed."
 
       - name: Check browser rendering and core tools
@@ -63,6 +55,8 @@ jobs:
         run: |
           python -m pip install playwright==1.66.1
           python tests/mobile_smoke.py
+          python tests/home_smoke.py
+          python tests/pages_smoke.py
           python tests/ga4_consent_smoke.py
 
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
